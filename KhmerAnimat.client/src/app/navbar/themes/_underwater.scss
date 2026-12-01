@@ -2,17 +2,18 @@
   // Smooth sunlit ocean gradient
   background: linear-gradient(180deg, #00acc1 0%, #00838f 52%, #01579b 100%);
 
-  // Pinned strictly to top: 0 and height: 100% so it NEVER moves up or down
+  // Pinned to the top and centered; pivots from its narrow top like a searchlight
   .underwater-beam {
     position: absolute;
     top: 0;
     bottom: 0;
-    left: 20%; // Aligns with the visible navbar area inside inset: 0 -50%
+    left: 50%; // Center of the layer = center of the navbar
+    margin-left: -70px; // Half of the 140px width
     width: 140px;
     height: 100%;
     pointer-events: none;
     transform-origin: top center;
-    animation: underwaterBeamSweep 7s ease-in-out infinite alternate;
+    animation: underwaterBeamSweep 6s ease-in-out infinite alternate;
 
     svg {
       display: block;
@@ -73,20 +74,20 @@
   }
 }
 
-// Sweeps strictly left-to-right (translateY is always 0) while widening from ~35deg (scaleX 1) to ~65deg (scaleX 1.95)
+// Swings back and forth like a pendulum around its top point, drifting slightly
+// sideways so the sweep covers the navbar; alternate makes it return smoothly
 @keyframes underwaterBeamSweep {
   0% {
-    transform: translate3d(2vw, 0, 0) scaleX(1);
+    transform: translate3d(-14vw, 0, 0) rotate(-32deg);
     opacity: 0.85;
   }
 
   50% {
-    transform: translate3d(26vw, 0, 0) scaleX(1.95);
     opacity: 1;
   }
 
   100% {
-    transform: translate3d(50vw, 0, 0) scaleX(1);
+    transform: translate3d(14vw, 0, 0) rotate(32deg);
     opacity: 0.85;
   }
 }

@@ -9,6 +9,19 @@
     background-size: 270px 100px;
     animation: fallDrift 4.2s linear infinite;
   }
+
+  // Logo: swap the circle for a turkey (tail fan + body + head) and enlarge it
+  .logo-container {
+    --logo-size: 38px;
+  }
+
+  .logo-ring {
+    display: none;
+  }
+
+  .logo-turkey {
+    display: inline;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

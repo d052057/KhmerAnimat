@@ -1,29 +1,49 @@
-// WATER FESTIVAL (CAMBODIA - BON OM TOUK)
 .navbar-weather[data-weather="water-festival"] {
-  background: linear-gradient(90deg, #0d1b4c, #1a237e, #283593);
+  // Top 58%: Bright daylight sky | Bottom 42%: Light muddy Tonle Sap / Mekong river water
+  background: linear-gradient(180deg,
+      #4fc3f7 0%,
+      #81d4fa 30%,
+      #b3e5fc 57%,
+      #c2a378 58%,
+      #a88456 80%,
+      #8c693e 100%) !important;
 
+  // Cambodian riverside panorama (paddy fields, stilt cottages, sugar palms, trees & cheering crowd)
   .weather-layer::before {
-    inset: auto 0 0 0;
-    height: 18px;
-    background-image:
-      radial-gradient(5px 3px at 40px 10px, rgba(255, 213, 79, 0.8), transparent),
-      radial-gradient(7px 3px at 150px 12px, rgba(255, 171, 64, 0.75), transparent),
-      linear-gradient(0deg, rgba(41, 182, 246, 0.35), transparent);
-    background-size: 280px 18px;
-    animation: driftRight 10s linear infinite;
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 60' preserveAspectRatio='none'%3E%3Cpath d='M0,25 Q90,20 180,24 T360,23 L360,35 L0,35 Z' fill='%23689f38'/%3E%3Cpath d='M0,29 Q100,26 200,29 T360,28' fill='none' stroke='%23aed581' stroke-width='0.9'/%3E%3Cpath d='M0,33 Q80,31 180,33 T360,32' fill='none' stroke='%2333691e' stroke-width='1'/%3E%3Ccircle cx='28' cy='18' r='7' fill='%232e7d32'/%3E%3Ccircle cx='35' cy='20' r='5.5' fill='%23388e3c'/%3E%3Ccircle cx='248' cy='18' r='7.5' fill='%232e7d32'/%3E%3Ccircle cx='256' cy='20' r='5' fill='%2343a047'/%3E%3Cline x1='52' y1='22' x2='52' y2='31' stroke='%233e2723' stroke-width='1.3'/%3E%3Cline x1='72' y1='22' x2='72' y2='31' stroke='%233e2723' stroke-width='1.3'/%3E%3Crect x='49' y='14' width='26' height='9' fill='%23a1887f' stroke='%233e2723' stroke-width='0.7'/%3E%3Cpolygon points='45,15 62,5 79,15' fill='%23e64a19' stroke='%233e2723' stroke-width='0.7'/%3E%3Cline x1='210' y1='22' x2='210' y2='31' stroke='%233e2723' stroke-width='1.3'/%3E%3Cline x1='230' y1='22' x2='230' y2='31' stroke='%233e2723' stroke-width='1.3'/%3E%3Crect x='207' y='14' width='26' height='9' fill='%238d6e63' stroke='%233e2723' stroke-width='0.7'/%3E%3Cpolygon points='203,15 220,5 237,15' fill='%23d84315' stroke='%233e2723' stroke-width='0.7'/%3E%3Cpath d='M98,28 Q95,15 99,5' fill='none' stroke='%233e2723' stroke-width='1.6'/%3E%3Cg transform='translate(99,5)' fill='none' stroke='%231b5e20' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0,0 Q-7,-4 -11,2'/%3E%3Cpath d='M0,0 Q-5,-6 -8,-1'/%3E%3Cpath d='M0,0 Q0,-7 2,-2'/%3E%3Cpath d='M0,0 Q6,-6 9,-1'/%3E%3Cpath d='M0,0 Q8,-3 11,3'/%3E%3C/g%3E%3Cpath d='M282,28 Q285,15 281,5' fill='none' stroke='%233e2723' stroke-width='1.6'/%3E%3Cg transform='translate(281,5)' fill='none' stroke='%231b5e20' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M0,0 Q-7,-4 -11,2'/%3E%3Cpath d='M0,0 Q-5,-6 -8,-1'/%3E%3Cpath d='M0,0 Q6,-6 9,-1'/%3E%3Cpath d='M0,0 Q8,-3 11,3'/%3E%3C/g%3E%3Ccircle cx='122' cy='29' r='1.7' fill='%23ffca28'/%3E%3Crect x='120' y='31' width='4' height='4' fill='%23e53935'/%3E%3Ccircle cx='130' cy='28.5' r='1.7' fill='%23ffe082'/%3E%3Crect x='128' y='30.5' width='4' height='4.5' fill='%231e88e5'/%3E%3Ccircle cx='138' cy='29.2' r='1.7' fill='%23ffcc80'/%3E%3Crect x='136' y='31.2' width='4' height='3.8' fill='%23fdd835'/%3E%3Ccircle cx='146' cy='28.8' r='1.7' fill='%23ffe082'/%3E%3Crect x='144' y='30.8' width='4' height='4.2' fill='%23ffffff'/%3E%3Ccircle cx='154' cy='29' r='1.7' fill='%23ffca28'/%3E%3Crect x='152' y='31' width='4' height='4' fill='%23fb8c00'/%3E%3Ccircle cx='306' cy='29' r='1.7' fill='%23ffe082'/%3E%3Crect x='304' y='31' width='4' height='4' fill='%23e53935'/%3E%3Ccircle cx='314' cy='28.5' r='1.7' fill='%23ffca28'/%3E%3Crect x='312' y='30.5' width='4' height='4.5' fill='%23ffffff'/%3E%3Ccircle cx='322' cy='29.2' r='1.7' fill='%23ffcc80'/%3E%3Crect x='320' y='31.2' width='4' height='3.8' fill='%231e88e5'/%3E%3Ccircle cx='330' cy='28.8' r='1.7' fill='%23ffe082'/%3E%3Crect x='328' y='30.8' width='4' height='4.2' fill='%23fdd835'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 360px 100%;
+    background-position: 0 0;
+    z-index: 1;
   }
 
+  // Daylight sun + soft clouds in the sky, muddy river ripples on the water
   .weather-layer::after {
+    content: "";
+    position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     background-image:
-      radial-gradient(2px 2px at 70px 12px, #ffd740, transparent),
-      radial-gradient(2px 2px at 78px 18px, #ff5252, transparent),
-      radial-gradient(2px 2px at 62px 18px, #40c4ff, transparent),
-      radial-gradient(2px 2px at 230px 10px, #69f0ae, transparent),
-      radial-gradient(2px 2px at 238px 16px, #ffd740, transparent),
-      radial-gradient(2px 2px at 222px 16px, #ff4081, transparent);
-    background-size: 340px 38px;
-    animation: fireworkBurst 2.4s ease-in-out infinite alternate;
+      // sun
+      radial-gradient(circle 9px at 300px 11px, #fffde7 0%, #ffee58 55%, rgba(255, 238, 88, 0) 100%),
+      // clouds
+      radial-gradient(18px 5px at 60px 9px, rgba(255, 255, 255, 0.95), transparent),
+      radial-gradient(12px 5px at 74px 7px, rgba(255, 255, 255, 0.9), transparent),
+      radial-gradient(20px 5px at 200px 14px, rgba(255, 255, 255, 0.9), transparent),
+      radial-gradient(12px 4px at 214px 11px, rgba(255, 255, 255, 0.85), transparent),
+      // river ripples
+      radial-gradient(14px 2px at 50px 44px, rgba(235, 213, 179, 0.55), transparent),
+      radial-gradient(18px 2.5px at 160px 50px, rgba(255, 224, 130, 0.45), transparent),
+      radial-gradient(15px 2px at 270px 42px, rgba(110, 78, 42, 0.45), transparent);
+    background-size: 340px 60px;
+    animation: waterShimmer 2.4s ease-in-out infinite alternate;
+    z-index: 2;
   }
 
   .dragon-canoe {
@@ -36,16 +56,34 @@
 
     .khmer-flag {
       position: absolute;
-      left: -2px;
-      bottom: 13px;
-      transform-origin: bottom left;
-      animation: flagFlutter 0.75s ease-in-out infinite alternate;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+      left: 3px; // pole planted on the very end (stern tip) of the boat
+      bottom: var(--deck, 15px); // pole base sunk into the hull tip
+      z-index: 1;
+      overflow: visible;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
+
+      .flag-cloth {
+        transform-box: fill-box;
+        transform-origin: 0 50%; // wave anchored at the pole
+        animation: flagWaveRipple 0.7s ease-in-out infinite alternate;
+      }
     }
 
     .boat-hull {
       display: block;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+      filter: drop-shadow(0 2px 3px rgba(62, 39, 20, 0.55));
+    }
+
+    // Naga (Khmer serpent) head mounted on the bow
+    .naga-head {
+      position: absolute;
+      left: var(--naga-left);
+      bottom: var(--naga-bottom);
+      z-index: 2;
+      overflow: visible;
+      transform-origin: 15% 100%; // pivot at the neck base
+      animation: nagaNod 1.3s ease-in-out infinite alternate;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
     }
 
     .paddlers {
@@ -63,15 +101,21 @@
   }
 
   .canoe-gold {
+    --deck: 15px;
+    --naga-left: 138px;
+    --naga-bottom: 13px;
     bottom: 1px;
-    z-index: 2;
+    z-index: 4;
     animation: canoeSprint 9s linear infinite;
   }
 
   .canoe-red {
-    bottom: 8px;
-    z-index: 1;
-    opacity: 0.92;
+    --deck: 12px;
+    --naga-left: 117px;
+    --naga-bottom: 10px;
+    bottom: 7px;
+    z-index: 3;
+    opacity: 0.94;
     animation: canoeSprint 11.5s linear infinite;
     animation-delay: -4s;
 
@@ -114,40 +158,52 @@
   }
 }
 
-@keyframes flagFlutter {
+@keyframes flagWaveRipple {
   0% {
-    transform: rotate(-16deg) skewY(-3deg) scaleX(0.96);
+    transform: skewY(9deg) scaleX(0.82);
+  }
+
+  35% {
+    transform: skewY(-6deg) scaleX(1);
+  }
+
+  70% {
+    transform: skewY(5deg) scaleX(0.88);
   }
 
   100% {
-    transform: rotate(-8deg) skewY(4deg) scaleX(1.03);
+    transform: skewY(-8deg) scaleX(0.96);
   }
 }
 
-@keyframes fireworkBurst {
+@keyframes nagaNod {
   0% {
-    transform: scale(0.7);
-    opacity: 0.2;
-  }
-
-  50% {
-    transform: scale(1.15);
-    opacity: 1;
+    transform: rotate(-4deg);
   }
 
   100% {
-    transform: scale(1.3);
-    opacity: 0.3;
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes waterShimmer {
+  0% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .navbar-weather[data-weather="water-festival"] {
-    .weather-layer::before,
+
     .weather-layer::after,
     .dragon-canoe,
     .real-paddle,
-    .khmer-flag {
+    .naga-head,
+    .khmer-flag .flag-cloth {
       animation: none !important;
     }
   }
