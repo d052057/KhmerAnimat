@@ -1,0 +1,13 @@
+<div class="xm-snow" aria-hidden="true">
+  <img src="svg/christmas/ground-snow.svg" alt="" />
+</div>
+
+<div class="xm-row" aria-hidden="true">
+  @for (item of items; track $index) {
+  <img class="xm-item" [class]="'xm-' + item" [src]="'svg/christmas/' + item + '.svg'" width="32" height="32" alt="" />
+  }
+</div>
+
+<div class="xm-sleigh" aria-hidden="true">
+  <img src="svg/christmas/sleigh.svg" alt="" />
+</div>

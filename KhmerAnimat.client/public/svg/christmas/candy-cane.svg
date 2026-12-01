@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <path d="M21 31 V11 C21 3 11 3 11 10" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+  <path d="M21 31 V11 C21 3 11 3 11 10" fill="none" stroke="#e53935" stroke-width="5" stroke-linecap="butt"
+      stroke-dasharray="3 3.4" />
+  <path d="M21 31 V11 C21 3 11 3 11 10" fill="none" stroke="#b71c1c" stroke-width=".6" stroke-linecap="round"
+      transform="translate(2.4 0)" />
+</svg>

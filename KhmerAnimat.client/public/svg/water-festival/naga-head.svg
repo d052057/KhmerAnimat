@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 44" width="36" height="33">
+  <!-- neck -->
+  <path d="M0 44 C1 30, 7 21, 15 19 L19 29 C14 31, 12 36, 13 44 Z" fill="#2e9e4f" stroke="#1b5e20"
+      stroke-width="0.8" />
+  <path d="M4 40 q3 -1 4 -4 M5 33 q3 -1 5 -4 M9 27 q3 0 4 -3" fill="none" stroke="#ffd54f" stroke-width="1"
+      stroke-linecap="round" />
+  <!-- crest / flames -->
+  <path d="M15 19 L8 12 L15 14 L12 5 L19 11 L21 2 L25 10 L30 4 L30 13 Z" fill="#ff5252" stroke="#b71c1c"
+      stroke-width="0.6" stroke-linejoin="round" />
+  <path d="M17 14 L14 9 M21 12 L22 6" stroke="#ffd54f" stroke-width="1" stroke-linecap="round" />
+  <!-- lower jaw + tongue -->
+  <path d="M19 28 C27 30, 36 28, 43 23 C42 28, 34 33, 24 32 Z" fill="#1f8a42" stroke="#1b5e20"
+      stroke-width="0.7" />
+  <path d="M30 27 C36 27, 40 26, 46 28 C41 30, 36 30, 30 29 Z" fill="#e53935" />
+  <!-- head / snout -->
+  <path d="M13 17 C20 9, 31 9, 39 14 C44 15, 47 18, 47 21 C45 23, 41 23, 38 22 C33 26, 24 27, 17 26 Z"
+      fill="#2e9e4f" stroke="#1b5e20" stroke-width="0.8" stroke-linejoin="round" />
+  <!-- teeth -->
+  <path d="M38 22 L39.5 26 L41 22.5 Z M43 22.5 L44 25.5 L45.5 22.5 Z" fill="#fff" />
+  <!-- brow, nostril, eye -->
+  <path d="M26 13 Q31 10 36 14" fill="none" stroke="#ffd54f" stroke-width="1.4" stroke-linecap="round" />
+  <circle cx="45" cy="18.5" r="0.9" fill="#1b5e20" />
+  <circle cx="30" cy="16.5" r="2.8" fill="#fff8e1" stroke="#1b5e20" stroke-width="0.5" />
+  <circle cx="30.6" cy="16.7" r="1.5" fill="#c62828" />
+  <circle cx="30.9" cy="16.4" r="0.6" fill="#111" />
+  <!-- cheek scales -->
+  <path d="M19 22 q2 -2 4 0 M23 24 q2 -2 4 0" fill="none" stroke="#ffd54f" stroke-width="0.9"
+      stroke-linecap="round" />
+</svg>

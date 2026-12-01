@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" preserveAspectRatio="none">
+  <defs>
+  <linearGradient id="waterRayGrad" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+  <stop offset="55%" stop-color="#e0f7fa" stop-opacity="0.25" />
+  <stop offset="100%" stop-color="#e0f7fa" stop-opacity="0.0" />
+  </linearGradient>
+  </defs>
+  <!-- Narrow top (88 to 112) flaring out to a wide bottom (35 to 165) -->
+  <polygon points="88,0 112,0 165,100 35,100" fill="url(#waterRayGrad)" />
+</svg>

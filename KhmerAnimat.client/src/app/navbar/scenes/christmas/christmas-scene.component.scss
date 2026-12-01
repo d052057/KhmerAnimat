@@ -1,0 +1,172 @@
+// Styles for the "christmas" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="christmas"] {
+  background: linear-gradient(90deg, #1b5e20, #2e7d32, #b71c1c);
+
+  .weather-layer::before {
+    inset: -120px 0 0 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 5l-2-2m2 2l2-2M12 19l-2 2m2-2l2 2M5 12l-2-2m2 2l-2 2M19 12l2-2m-2 2l2 2'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 220' fill='none' stroke='rgba(255,255,255,0.9)' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' fill='none' stroke='rgba(255,255,255,0.85)' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 5l-2-2m2 2l2-2M12 19l-2 2m2-2l2 2'/%3E%3C/svg%3E"),
+      radial-gradient(3px 3px at 65px 40px, rgba(255, 255, 255, 0.9), transparent),
+      radial-gradient(2.5px 2.5px at 165px 85px, rgba(255, 255, 255, 0.8), transparent);
+    background-repeat: repeat;
+    background-size: 280px 120px, 210px 120px, 320px 120px, 280px 120px, 280px 120px;
+    background-position: 25px 15px, 115px 65px, 195px 30px, 0 0, 0 0;
+    animation: fallBigSnow 5.5s linear infinite;
+  }
+
+  .weather-layer::after {
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 12px;
+    background-image:
+      radial-gradient(4px 4px at 20px 5px, #ff5252, transparent),
+      radial-gradient(4px 4px at 60px 5px, #ffd740, transparent),
+      radial-gradient(4px 4px at 100px 5px, #69f0ae, transparent),
+      radial-gradient(4px 4px at 140px 5px, #40c4ff, transparent);
+    background-size: 160px 12px;
+    animation: twinkle 1.2s ease-in-out infinite alternate;
+  }
+
+  // Snowy ground strip along the bottom
+  .xm-snow {
+    position: absolute;
+    left: 25%; // = visible navbar area inside inset: 0 -50%
+    width: 50%;
+    bottom: -1px;
+    height: 10px;
+    z-index: 1;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  // Row of snowmen, presents, trees, candy canes and stockings standing on the snow
+  .xm-row {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    bottom: 3px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    z-index: 2;
+
+    .xm-item {
+      width: 26px;
+      height: 26px;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.45));
+      animation: xmSway 2.8s ease-in-out infinite alternate;
+
+      &:nth-child(2n) {
+        animation-delay: -0.9s;
+      }
+
+      &:nth-child(3n) {
+        animation-delay: -1.8s;
+      }
+    }
+
+    // Snowmen are a little taller
+    .xm-snowman {
+      width: 30px;
+      height: 30px;
+    }
+
+    // Gifts bounce slightly instead of swaying
+    .xm-gift-red,
+    .xm-gift-gold,
+    .xm-gift-blue,
+    .xm-gift-purple {
+      animation-name: xmHop;
+      animation-duration: 1.6s;
+    }
+  }
+
+  // Santa's sleigh flying across the sky
+  .xm-sleigh {
+    position: absolute;
+    left: 25%;
+    top: 3px;
+    width: 76px;
+    z-index: 3;
+    animation: xmSleighFly 24s linear infinite;
+    animation-delay: -6s;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+      animation: xmSleighBob 1.4s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes xmSway {
+  0% {
+    transform: rotate(-3deg);
+  }
+
+  100% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes xmHop {
+  0% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  100% {
+    transform: translateY(-3px) scale(1.04, 0.98);
+  }
+}
+
+@keyframes xmSleighFly {
+  0% {
+    transform: translateX(-100px);
+  }
+
+  100% {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes xmSleighBob {
+  0% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  100% {
+    transform: translateY(5px) rotate(3deg);
+  }
+}
+
+@keyframes fallBigSnow {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(22px, 120px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="christmas"] {
+
+    .weather-layer::before,
+    .weather-layer::after,
+    .xm-item,
+    .xm-sleigh,
+    .xm-sleigh img {
+      animation: none !important;
+    }
+  }
+}

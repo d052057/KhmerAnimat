@@ -1,0 +1,15 @@
+<div class="sun" aria-hidden="true">
+  <img class="sun-rays" src="svg/sunny/sun-rays.svg" alt="" />
+  <img class="sun-core" src="svg/sunny/sun-core.svg" alt="" />
+</div>
+
+@for (n of birds; track n) {
+<div class="bird bird-{{ n }}" aria-hidden="true">
+  <svg viewBox="0 0 30 14">
+    <path class="wing-l" d="M15 8 C10 1 5 1 0 5 C6 4.5 10 7 15 10 Z" fill="#37474f" />
+    <path class="wing-r" d="M15 8 C20 1 25 1 30 5 C24 4.5 20 7 15 10 Z" fill="#37474f" />
+    <ellipse cx="15" cy="9" rx="2.6" ry="2" fill="#263238" />
+    <path d="M17 8.6 L20 9.3 L17 10 Z" fill="#ffb300" />
+  </svg>
+</div>
+}

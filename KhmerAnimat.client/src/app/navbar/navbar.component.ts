@@ -1,48 +1,41 @@
-import { Component, Input } from '@angular/core';
-
-export interface NavbarTheme {
-  id: string;
-  label: string;
-}
+import { ChangeDetectionStrategy, Component, ViewEncapsulation, input, model, signal } from '@angular/core';
+import { NAVBAR_THEMES } from './navbar-themes';
+import { NavbarLogoComponent } from './navbar-logo/navbar-logo.component';
+import { FallSummerSwipeSceneComponent } from './scenes/fall-summer-swipe/fall-summer-swipe-scene.component';
+import { UnderwaterSceneComponent } from './scenes/underwater/underwater-scene.component';
+import { WaterFestivalSceneComponent } from './scenes/water-festival/water-festival-scene.component';
+import { ThanksgivingSceneComponent } from './scenes/thanksgiving/thanksgiving-scene.component';
+import { SunnySceneComponent } from './scenes/sunny/sunny-scene.component';
+import { SnowySceneComponent } from './scenes/snowy/snowy-scene.component';
+import { ChristmasSceneComponent } from './scenes/christmas/christmas-scene.component';
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,
+  imports: [
+    NavbarLogoComponent,
+    FallSummerSwipeSceneComponent,
+    UnderwaterSceneComponent,
+    WaterFestivalSceneComponent,
+    ThanksgivingSceneComponent,
+    SunnySceneComponent,
+    SnowySceneComponent,
+    ChristmasSceneComponent,
+  ],
   templateUrl: './navbar.component.html',
-  styleUrls: ['./navbar.component.scss']
+  styleUrl: './navbar.component.scss',
+  // The theme styles target `.navbar-weather[data-weather="…"]` and the scene components
+  // render inside this template, so the styles are global (unscoped).
+  encapsulation: ViewEncapsulation.None,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavbarComponent {
-  /** Global size multiplier for all navbar animations (0.4 = small, 1.0 = default, 1.6 = large) */
-  @Input() effectScale = 1;
+  /** Global size multiplier for all navbar animations (0.4 = small, 1.0 = default, 1.6 = large). */
+  readonly effectScale = model(1);
 
-  /** Controls horizontal swipe direction for the Fall/Summer transition ('ltr' | 'rtl') */
-  @Input() swipeDirection: 'ltr' | 'rtl' = 'ltr';
-  leaves = [1, 2, 3, 4, 5, 6];
-  themes: NavbarTheme[] = [
-    // Weather & Nature
-    { id: 'sunny', label: 'Sunny' },
-    { id: 'cloudy', label: 'Cloudy' },
-    { id: 'windy', label: 'Windy' },
-    { id: 'rainy', label: 'Rainy' },
-    { id: 'stormy', label: 'Stormy' },
-    { id: 'snowy', label: 'Snowy' },
-    { id: 'earthquake', label: 'Earthquake' },
-    { id: 'starry', label: 'Starry' },
-    { id: 'aurora', label: 'Aurora' },
-    { id: 'fireflies', label: 'Fireflies' },
-    { id: 'underwater', label: 'Underwater' },
-    { id: 'matrix', label: 'Matrix' },
-    // Seasons
-    { id: 'spring', label: 'Spring' },
-    { id: 'summer', label: 'Summer' },
-    { id: 'fall', label: 'Fall' },
-    { id: 'fall-summer-swipe', label: 'Fall & Sun Swipe' },
-    // Holidays & Events
-    { id: 'christmas', label: 'Christmas' },
-    { id: 'thanksgiving', label: 'Thanksgiving' },
-    { id: 'water-festival', label: 'Water Festival (KH)' },
-    { id: 'olympic', label: 'Olympic' }
-  ];
+  /** Horizontal swipe direction for the Fall/Summer transition. */
+  readonly swipeDirection = input<'ltr' | 'rtl'>('ltr');
 
-  currentTheme = 'fall-summer-swipe';
+  readonly themes = NAVBAR_THEMES;
+
+  readonly currentTheme = signal('fall-summer-swipe');
 }

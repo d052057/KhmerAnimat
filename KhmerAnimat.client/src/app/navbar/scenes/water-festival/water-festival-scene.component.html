@@ -1,0 +1,26 @@
+@for (c of canoes; track c.id) {
+<div class="dragon-canoe" [class]="c.id" aria-hidden="true">
+  <svg class="khmer-flag" viewBox="0 0 36 24" [attr.width]="c.flag.w" [attr.height]="c.flag.h">
+      <line x1="2" y1="2" x2="2" y2="24" stroke="#d7ccc8" stroke-width="1.8" stroke-linecap="round" />
+      <g class="flag-cloth">
+        <rect x="3" y="2" width="30" height="5" fill="#032ea1" />
+        <rect x="3" y="7" width="30" height="10" fill="#e00025" />
+        <rect x="3" y="17" width="30" height="5" fill="#032ea1" />
+        <path
+          d="M12 15.5 H24 V14 H22.5 V12.5 H21 V10.5 L20 9.5 L19 10.5 V12 H18.5 V9 L18 7.8 L17.5 9 V12 H17 V10.5 L16 9.5 L15 10.5 V12.5 H13.5 V14 H12 Z"
+          fill="#ffffff" />
+      </g>
+
+  </svg>
+
+  <img class="boat-hull" [src]="'svg/water-festival/' + c.hull.file + '.svg'" [width]="c.hull.w" [height]="c.hull.h" alt="" />
+
+  <img class="naga-head" src="svg/water-festival/naga-head.svg" [width]="c.naga.w" [height]="c.naga.h" alt="" />
+
+  <div class="paddlers">
+    @for (p of c.paddlers; track p) {
+    <img class="real-paddle" [src]="'svg/water-festival/' + c.paddle.file + '.svg'" [width]="c.paddle.w" [height]="c.paddle.h" alt="" />
+    }
+  </div>
+</div>
+}

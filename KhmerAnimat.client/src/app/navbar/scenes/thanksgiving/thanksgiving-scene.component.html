@@ -1,0 +1,19 @@
+<div class="tg-harvest" aria-hidden="true">
+  @for (item of harvestItems; track $index) {
+  <img class="tg-item" [class]="'tg-' + item" [src]="'svg/thanksgiving/' + item + '.svg'" width="32" height="32" alt="" />
+  }
+</div>
+
+@for (n of leaves; track n) {
+<div class="tg-fall tg-fall-{{ n }}" aria-hidden="true">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path
+      d="M12 1L9.5 6.5L5 5.5L7 10.5L2 12.5L6.5 15L5.5 18L11 16.5V23H13V16.5L18.5 18L17.5 15L22 12.5L17 10.5L19 5.5L14.5 6.5L12 1Z" />
+  </svg>
+</div>
+}
+
+<div class="tg-turkey-run" aria-hidden="true">
+  <!-- Turkey icon: Twemoji by Twitter, licensed CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/) -->
+  <img src="svg/thanksgiving/turkey.svg" alt="" />
+</div>

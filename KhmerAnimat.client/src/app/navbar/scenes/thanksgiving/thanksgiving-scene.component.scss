@@ -1,0 +1,199 @@
+// Styles for the "thanksgiving" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="thanksgiving"] {
+  background: linear-gradient(90deg, #5d4037, #8d3b24, #b85d19);
+
+  .weather-layer::before {
+    background-image:
+      radial-gradient(5px 3px at 45px 30px, #ffd54f, transparent),
+      radial-gradient(5px 3px at 140px 65px, #ff7043, transparent),
+      radial-gradient(3px 3px at 220px 25px, #fff176, transparent);
+    background-size: 270px 100px;
+    animation: fallDrift 4.2s linear infinite;
+  }
+
+
+  // Row of harvest items along the bottom edge (pumpkin, corn, pilgrim hat, cornucopia, pie, apple, acorn, wheat)
+  .tg-harvest {
+    position: absolute;
+    left: 25%; // = the visible navbar area inside inset: 0 -50%
+    width: 50%;
+    bottom: 1px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    z-index: 2;
+
+    .tg-item {
+      width: 26px;
+      height: 26px;
+      transform-origin: 50% 100%;
+      filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.5));
+      animation: tgBob 2.6s ease-in-out infinite alternate;
+
+      &:nth-child(2n) {
+        animation-delay: -0.9s;
+      }
+
+      &:nth-child(3n) {
+        animation-delay: -1.7s;
+      }
+    }
+  }
+
+  // Autumn maple leaves drifting down
+  .tg-fall {
+    position: absolute;
+    top: -20px;
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+    z-index: 3;
+    animation: tgFall 7s linear infinite;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .tg-fall-1 {
+    left: 27%;
+    color: #ff7043;
+    animation-duration: 6.5s;
+    animation-delay: -1s;
+  }
+
+  .tg-fall-2 {
+    left: 34%;
+    color: #ffca28;
+    animation-duration: 7.5s;
+    animation-delay: -3.5s;
+  }
+
+  .tg-fall-3 {
+    left: 41%;
+    color: #d84315;
+    animation-duration: 6s;
+    animation-delay: -5s;
+  }
+
+  .tg-fall-4 {
+    left: 48%;
+    color: #ffa726;
+    animation-duration: 8s;
+    animation-delay: -2s;
+  }
+
+  .tg-fall-5 {
+    left: 55%;
+    color: #bf360c;
+    animation-duration: 7s;
+    animation-delay: -6s;
+  }
+
+  .tg-fall-6 {
+    left: 62%;
+    color: #fdd835;
+    animation-duration: 6.8s;
+    animation-delay: -0.5s;
+  }
+
+  .tg-fall-7 {
+    left: 69%;
+    color: #ef6c00;
+    animation-duration: 7.8s;
+    animation-delay: -4s;
+  }
+
+  .tg-fall-8 {
+    left: 74%;
+    color: #e64a19;
+    animation-duration: 6.3s;
+    animation-delay: -2.8s;
+  }
+
+  // Turkey running across the navbar (faces left, runs right-to-left)
+  .tg-turkey-run {
+    position: absolute;
+    left: 25%;
+    bottom: 2px;
+    width: 30px;
+    height: 30px;
+    z-index: 4;
+    animation: tgTurkeyRun 16s linear infinite;
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+      transform-origin: 50% 100%;
+      animation: tgTurkeyHop 0.35s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes tgBob {
+  0% {
+    transform: rotate(-4deg) scale(1);
+  }
+
+  100% {
+    transform: rotate(4deg) scale(1.06);
+  }
+}
+
+@keyframes tgFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  12%,
+  85% {
+    opacity: 0.95;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(32px, 80px) rotate(320deg);
+  }
+}
+
+@keyframes tgTurkeyRun {
+  0% {
+    transform: translateX(102vw);
+  }
+
+  100% {
+    transform: translateX(-70px);
+  }
+}
+
+@keyframes tgTurkeyHop {
+  0% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  100% {
+    transform: translateY(-3px) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="thanksgiving"] {
+
+    .weather-layer::before,
+    .tg-item,
+    .tg-fall,
+    .tg-turkey-run,
+    .tg-turkey-run img {
+      animation: none !important;
+    }
+
+    .tg-fall {
+      display: none;
+    }
+  }
+}

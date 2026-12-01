@@ -1,0 +1,214 @@
+// Styles for the "sunny" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="sunny"] {
+  background: linear-gradient(90deg, #1e88e5, #42a5f5, #ffb74d);
+
+  // The old glowing blob is replaced by the real sun below (its halo lives on .sun)
+  .weather-layer::before {
+    display: none;
+  }
+
+  // Sun: slowly turning rays + glowing core + soft halo
+  .sun {
+    position: absolute;
+    left: 60%; // 25%..75% of the layer is the visible navbar
+    top: -6px;
+    width: 64px;
+    height: 64px;
+    z-index: 1;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: -26px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 245, 157, 0.75) 25%, rgba(255, 183, 77, 0) 70%);
+      animation: sunPulse 3s ease-in-out infinite alternate;
+    }
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .sun-rays {
+      transform-origin: 50% 50%;
+      animation: sunSpin 40s linear infinite;
+    }
+
+    .sun-core {
+      filter: drop-shadow(0 0 6px rgba(255, 213, 79, 0.9));
+    }
+  }
+
+  // Birds: wings flap while the whole bird glides across the sky
+  .bird {
+    position: absolute;
+    left: 25%;
+    height: auto;
+    z-index: 3;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      animation: birdBob 2.4s ease-in-out infinite alternate;
+    }
+
+    .wing-l {
+      transform-box: fill-box;
+      transform-origin: 100% 100%;
+      animation: wingFlapL 0.45s ease-in-out infinite alternate;
+    }
+
+    .wing-r {
+      transform-box: fill-box;
+      transform-origin: 0% 100%;
+      animation: wingFlapR 0.45s ease-in-out infinite alternate;
+    }
+  }
+
+  .bird-1 {
+    top: 8px;
+    width: 26px;
+    animation: birdFly 16s linear infinite;
+    animation-delay: -2s;
+
+    svg {
+      animation-delay: -0.13s, -0.9s;
+    }
+  }
+
+  .bird-2 {
+    top: 22px;
+    width: 18px;
+    animation: birdFly 21s linear infinite;
+    animation-delay: -9s;
+
+    svg {
+      animation-delay: -0.26s, -1.8s;
+    }
+  }
+
+  .bird-3 {
+    top: 34px;
+    width: 22px;
+    animation: birdFlyBack 18s linear infinite;
+    animation-delay: -5s;
+
+    svg {
+      animation-delay: -0.39s, -2.7s;
+    }
+  }
+
+  .bird-4 {
+    top: 14px;
+    width: 14px;
+    animation: birdFlyBack 25s linear infinite;
+    animation-delay: -14s;
+
+    svg {
+      animation-delay: -0.52s, -3.6s;
+    }
+  }
+
+  .bird-5 {
+    top: 30px;
+    width: 16px;
+    animation: birdFly 19s linear infinite;
+    animation-delay: -11s;
+
+    svg {
+      animation-delay: -0.65s, -4.5s;
+    }
+  }
+}
+
+@keyframes sunSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes birdFly {
+  0% {
+    transform: translateX(-60px);
+  }
+
+  100% {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes birdFlyBack {
+  0% {
+    transform: translateX(104vw) scaleX(-1);
+  }
+
+  100% {
+    transform: translateX(-60px) scaleX(-1);
+  }
+}
+
+@keyframes birdBob {
+  0% {
+    transform: translateY(0) rotate(-3deg);
+  }
+
+  100% {
+    transform: translateY(5px) rotate(3deg);
+  }
+}
+
+@keyframes wingFlapL {
+  0% {
+    transform: rotate(-35deg);
+  }
+
+  100% {
+    transform: rotate(25deg);
+  }
+}
+
+@keyframes wingFlapR {
+  0% {
+    transform: rotate(35deg);
+  }
+
+  100% {
+    transform: rotate(-25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="sunny"] {
+
+    .sun::before,
+    .sun-rays,
+    .bird,
+    .bird svg,
+    .wing-l,
+    .wing-r {
+      animation: none !important;
+    }
+
+    .bird {
+      transform: translateX(30vw);
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<svg class="logo-perfect" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"
+  [style.--logo-size]="decoration() ? '38px' : null">
+  @if (decoration(); as art) {
+  <image [attr.href]="art" x="0" y="0" width="120" height="120" aria-hidden="true" />
+  }
+  <g id="svg_1" fill="currentColor" stroke="currentColor">
+    <path stroke-width="6" d="M20 35 Q20 36 20 35 L40 85 L60 20 L80 85 L100 35 Q100 36 100 35" fill="none"
+      stroke-linejoin="round"></path>
+    <path stroke-width="1" d="M40 90 h-20 l10 -30 z"></path>
+    <path stroke-width="1" d="M80 90 h20 l-10 -30 z"></path>
+    <path stroke-width="1" d="M40 90 l10 -30 h10 10 l10 30 z"></path>
+    <path stroke-width="1" d="M50 92 h20 z"></path>
+    <path stroke-width="1" d="M48 94 h24 z"></path>
+    <path stroke-width="1" d="M46 96 h28 z"></path>
+    <path stroke-width="1" d="M44 98 h32 z"></path>
+    <path stroke-width="6" d="M30 69 h60 z"></path>
+    @if (!decoration()) {
+    <circle r="58" cx="60" cy="60" fill="none" stroke-width="4"></circle>
+    }
+  </g>
+</svg>
