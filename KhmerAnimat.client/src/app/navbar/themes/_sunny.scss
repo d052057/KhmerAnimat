@@ -1,0 +1,18 @@
+.navbar-weather[data-weather="sunny"] {
+  background: linear-gradient(90deg, #1e88e5, #42a5f5, #ffb74d);
+
+  .weather-layer::before {
+    inset: -40px 25% auto auto;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 245, 157, 0.95) 20%, rgba(255, 183, 77, 0) 70%);
+    animation: pulseGlow 3s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="sunny"] .weather-layer::before {
+    animation: none !important;
+  }
+}

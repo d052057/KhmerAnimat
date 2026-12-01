@@ -1,0 +1,61 @@
+@keyframes pulseGlow {
+  from {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes driftRight {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(360px);
+  }
+}
+
+@keyframes fallRain {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-15px, 100px, 0);
+  }
+}
+
+@keyframes fallDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(18px, 100px, 0);
+  }
+}
+
+@keyframes riseFloat {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-10px, -100px, 0);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.4;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

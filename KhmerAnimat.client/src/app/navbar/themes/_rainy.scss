@@ -1,0 +1,20 @@
+.navbar-weather[data-weather="rainy"] {
+  background: linear-gradient(90deg, #263238, #37474f);
+
+  .weather-layer::before {
+    background-image:
+      radial-gradient(3px 14px at 30px 20px, rgba(174, 214, 241, 0.9), transparent),
+      radial-gradient(2.5px 16px at 110px 60px, rgba(174, 214, 241, 0.75), transparent),
+      radial-gradient(3.5px 15px at 190px 35px, rgba(174, 214, 241, 0.95), transparent),
+      radial-gradient(2.5px 13px at 70px 80px, rgba(174, 214, 241, 0.8), transparent),
+      radial-gradient(3px 15px at 155px 15px, rgba(174, 214, 241, 0.85), transparent);
+    background-size: 250px 100px;
+    animation: fallRain 0.55s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="rainy"] .weather-layer::before {
+    animation: none !important;
+  }
+}

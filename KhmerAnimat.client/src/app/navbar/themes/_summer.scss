@@ -1,0 +1,21 @@
+.navbar-weather[data-weather="summer"] {
+  background: linear-gradient(90deg, #0277bd, #039be5, #00acc1);
+
+  .weather-layer::before {
+    inset: 0;
+    background: repeating-linear-gradient(
+      115deg,
+      rgba(255, 238, 88, 0.14) 0px,
+      rgba(255, 238, 88, 0.14) 18px,
+      transparent 18px,
+      transparent 45px
+    );
+    animation: pulseGlow 2.8s ease-in-out infinite alternate;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="summer"] .weather-layer::before {
+    animation: none !important;
+  }
+}

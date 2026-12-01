@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 export interface NavbarTheme {
   id: string;
@@ -12,6 +12,12 @@ export interface NavbarTheme {
   styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
+  /** Global size multiplier for all navbar animations (0.4 = small, 1.0 = default, 1.6 = large) */
+  @Input() effectScale = 1;
+
+  /** Controls horizontal swipe direction for the Fall/Summer transition ('ltr' | 'rtl') */
+  @Input() swipeDirection: 'ltr' | 'rtl' = 'ltr';
+  leaves = [1, 2, 3, 4, 5, 6];
   themes: NavbarTheme[] = [
     // Weather & Nature
     { id: 'sunny', label: 'Sunny' },
@@ -30,6 +36,7 @@ export class NavbarComponent {
     { id: 'spring', label: 'Spring' },
     { id: 'summer', label: 'Summer' },
     { id: 'fall', label: 'Fall' },
+    { id: 'fall-summer-swipe', label: 'Fall & Sun Swipe' },
     // Holidays & Events
     { id: 'christmas', label: 'Christmas' },
     { id: 'thanksgiving', label: 'Thanksgiving' },
@@ -37,5 +44,5 @@ export class NavbarComponent {
     { id: 'olympic', label: 'Olympic' }
   ];
 
-  currentTheme = 'water-festival';
+  currentTheme = 'fall-summer-swipe';
 }

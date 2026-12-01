@@ -1,0 +1,19 @@
+.navbar-weather[data-weather="cloudy"] {
+  background: linear-gradient(90deg, #546e7a, #78909c);
+
+  .weather-layer::before {
+    inset: 0;
+    background-image:
+      radial-gradient(60px 25px at 80px 25px, rgba(255, 255, 255, 0.35), transparent),
+      radial-gradient(90px 30px at 220px 40px, rgba(255, 255, 255, 0.28), transparent),
+      radial-gradient(75px 25px at 380px 20px, rgba(255, 255, 255, 0.32), transparent);
+    background-size: 480px 70px;
+    animation: driftRight 14s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="cloudy"] .weather-layer::before {
+    animation: none !important;
+  }
+}

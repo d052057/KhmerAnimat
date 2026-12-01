@@ -1,0 +1,173 @@
+.navbar-weather[data-weather="fall-summer-swipe"] {
+  background: linear-gradient(90deg, #b71c1c 0%, #e65100 45%, #f57c00 75%, #ffb300 100%);
+
+  // Warm diagonal summer sun rays sweeping across the navbar
+  .sun-ray-sweep {
+    position: absolute;
+    inset: -20% -30%;
+    background: repeating-linear-gradient(
+      115deg,
+      rgba(255, 245, 157, 0.28) 0px,
+      rgba(255, 245, 157, 0.28) 22px,
+      transparent 22px,
+      transparent 52px
+    );
+    mix-blend-mode: screen;
+    animation: sunRaySwipeLTR 5.5s ease-in-out infinite;
+  }
+
+  // Sweeping maple leaves
+  .maple-leaf {
+    position: absolute;
+    left: 20%;
+    pointer-events: none;
+    filter: drop-shadow(0 2px 4px rgba(62, 18, 0, 0.45));
+    animation: mapleSwipeLTR 6s ease-in-out infinite;
+  }
+
+  .leaf-1 {
+    top: 6px;
+    color: #ffeb3b;
+    animation-duration: 5.2s;
+    animation-delay: 0s;
+  }
+
+  .leaf-2 {
+    top: 24px;
+    color: #ff7043;
+    animation-duration: 6.4s;
+    animation-delay: -1.1s;
+  }
+
+  .leaf-3 {
+    top: 12px;
+    color: #ffca28;
+    animation-duration: 5.8s;
+    animation-delay: -2.3s;
+  }
+
+  .leaf-4 {
+    top: 30px;
+    color: #d84315;
+    animation-duration: 6.9s;
+    animation-delay: -3.2s;
+  }
+
+  .leaf-5 {
+    top: 8px;
+    color: #ffe082;
+    animation-duration: 5.5s;
+    animation-delay: -4.1s;
+  }
+
+  .leaf-6 {
+    top: 20px;
+    color: #ff5722;
+    animation-duration: 6.1s;
+    animation-delay: -4.9s;
+  }
+
+  // Switch to Right-to-Left swipe when data-swipe="rtl"
+  &[data-swipe="rtl"] {
+    .sun-ray-sweep {
+      animation-name: sunRaySwipeRTL;
+    }
+
+    .maple-leaf {
+      animation-name: mapleSwipeRTL;
+    }
+  }
+}
+
+@keyframes sunRaySwipeLTR {
+  0% {
+    transform: translateX(-25%) skewX(-10deg);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateX(10%) skewX(-5deg);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateX(35%) skewX(-10deg);
+    opacity: 0.35;
+  }
+}
+
+@keyframes sunRaySwipeRTL {
+  0% {
+    transform: translateX(35%) skewX(10deg);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateX(-10%) skewX(5deg);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateX(-25%) skewX(10deg);
+    opacity: 0.35;
+  }
+}
+
+@keyframes mapleSwipeLTR {
+  0% {
+    transform: translate(-80px, -4px) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(30vw, 6px) rotate(190deg) scale(1.05);
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(62vw, -3px) rotate(380deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes mapleSwipeRTL {
+  0% {
+    transform: translate(62vw, -4px) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  50% {
+    transform: translate(30vw, 6px) rotate(-190deg) scale(1.05);
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-80px, -3px) rotate(-380deg) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="fall-summer-swipe"] {
+    .sun-ray-sweep,
+    .maple-leaf {
+      animation: none !important;
+    }
+  }
+}

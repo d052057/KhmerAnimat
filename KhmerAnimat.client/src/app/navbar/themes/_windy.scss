@@ -1,0 +1,30 @@
+.navbar-weather[data-weather="windy"] {
+  background: linear-gradient(90deg, #37474f, #607d8b);
+
+  .weather-layer::before {
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent),
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    background-size: 180px 2px, 240px 1px;
+    background-position: 0 18px, 60px 42px;
+    background-repeat: repeat-x;
+    animation: windGust 1.1s linear infinite;
+  }
+}
+
+@keyframes windGust {
+  from {
+    transform: translateX(-180px);
+  }
+
+  to {
+    transform: translateX(180px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="windy"] .weather-layer::before {
+    animation: none !important;
+  }
+}

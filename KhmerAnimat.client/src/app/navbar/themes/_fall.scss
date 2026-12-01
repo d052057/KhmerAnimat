@@ -1,0 +1,18 @@
+.navbar-weather[data-weather="fall"] {
+  background: linear-gradient(90deg, #bf360c, #d84315, #ef6c00);
+
+  .weather-layer::before {
+    background-image:
+      radial-gradient(5px 3px at 40px 30px, #ffcc80, transparent),
+      radial-gradient(6px 3.5px at 130px 70px, #ff8a65, transparent),
+      radial-gradient(4.5px 2.5px at 210px 45px, #ffe082, transparent);
+    background-size: 260px 100px;
+    animation: fallDrift 3.6s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="fall"] .weather-layer::before {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,45 @@
+.navbar-weather[data-weather="stormy"] {
+  background: linear-gradient(90deg, #14181c, #263238);
+
+  .weather-layer::before {
+    background-image:
+      radial-gradient(1.5px 14px at 25px 15px, rgba(174, 214, 241, 0.85), transparent),
+      radial-gradient(1.5px 16px at 120px 55px, rgba(174, 214, 241, 0.7), transparent),
+      radial-gradient(1.5px 14px at 200px 30px, rgba(174, 214, 241, 0.9), transparent);
+    background-size: 230px 100px;
+    animation: fallRain 0.4s linear infinite;
+  }
+
+  .weather-layer::after {
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    animation: lightningFlash 5s infinite;
+  }
+}
+
+@keyframes lightningFlash {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+
+  93%,
+  95% {
+    opacity: 0.75;
+  }
+
+  94% {
+    opacity: 0.1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="stormy"] {
+    .weather-layer::before,
+    .weather-layer::after {
+      animation: none !important;
+    }
+  }
+}

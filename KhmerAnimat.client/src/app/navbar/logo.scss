@@ -1,0 +1,18 @@
+.logo-container {
+  --logo-size: 24px;
+  /* Change this single value to resize (e.g., 16px, 24px, 32px) */
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 1rem;
+  padding: 0;
+  text-transform: capitalize;
+}
+
+.logo-perfect {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  flex-shrink: 0;
+  display: block;
+}

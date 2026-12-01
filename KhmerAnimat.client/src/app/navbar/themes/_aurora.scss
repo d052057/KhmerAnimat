@@ -1,0 +1,25 @@
+.navbar-weather[data-weather="aurora"] {
+  background: linear-gradient(120deg, #0b132b, #1c2541, #00695c, #4a148c, #0b132b);
+  background-size: 300% 300%;
+  animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="aurora"] {
+    animation: none !important;
+  }
+}

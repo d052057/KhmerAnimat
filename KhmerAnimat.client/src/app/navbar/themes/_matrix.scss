@@ -1,0 +1,19 @@
+.navbar-weather[data-weather="matrix"] {
+  background: #050a05;
+
+  .weather-layer::before {
+    background-image:
+      linear-gradient(180deg, transparent, #00e676 80%, #b9f6ca),
+      linear-gradient(180deg, transparent, #00c853 80%, #69f0ae);
+    background-size: 2px 35px, 2px 50px;
+    background-position: 40px 10px, 130px 45px;
+    background-repeat: repeat-x;
+    animation: fallRain 1.2s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="matrix"] .weather-layer::before {
+    animation: none !important;
+  }
+}

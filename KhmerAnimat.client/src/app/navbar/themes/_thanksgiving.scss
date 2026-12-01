@@ -1,0 +1,18 @@
+.navbar-weather[data-weather="thanksgiving"] {
+  background: linear-gradient(90deg, #5d4037, #8d3b24, #b85d19);
+
+  .weather-layer::before {
+    background-image:
+      radial-gradient(5px 3px at 45px 30px, #ffd54f, transparent),
+      radial-gradient(5px 3px at 140px 65px, #ff7043, transparent),
+      radial-gradient(3px 3px at 220px 25px, #fff176, transparent);
+    background-size: 270px 100px;
+    animation: fallDrift 4.2s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="thanksgiving"] .weather-layer::before {
+    animation: none !important;
+  }
+}

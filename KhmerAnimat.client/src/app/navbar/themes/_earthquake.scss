@@ -1,0 +1,75 @@
+.navbar-weather[data-weather="earthquake"] {
+  background: linear-gradient(90deg, #4e342e, #6d4c41);
+
+  .weather-layer::before {
+    background-image:
+      radial-gradient(2px 2px at 40px 25px, rgba(215, 204, 200, 0.7), transparent),
+      radial-gradient(3px 3px at 140px 70px, rgba(188, 170, 164, 0.6), transparent);
+    background-size: 200px 100px;
+    animation: fallDrift 1.5s linear infinite;
+  }
+
+  .logo-perfect {
+    transform-origin: bottom center;
+    animation: logoQuakeCollapse 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes logoQuakeCollapse {
+  0% {
+    transform: scale(1) translate(0, 0) rotate(0deg);
+  }
+
+  12% {
+    transform: scale(1.45) translate(0, 0) rotate(0deg);
+  }
+
+  18% {
+    transform: scale(1.45) translate(-3px, 1px) rotate(-5deg);
+  }
+
+  24% {
+    transform: scale(1.45) translate(3px, -1px) rotate(5deg);
+  }
+
+  30% {
+    transform: scale(1.45) translate(-4px, 0px) rotate(-6deg);
+  }
+
+  36% {
+    transform: scale(1.45) translate(4px, 1px) rotate(6deg);
+  }
+
+  42% {
+    transform: scale(1.45) translate(-3px, -1px) rotate(-4deg);
+  }
+
+  48% {
+    transform: scale(1.45) translate(3px, 1px) rotate(4deg);
+  }
+
+  54% {
+    transform: scale(1.45) translate(-2px, 0px) rotate(-2deg);
+  }
+
+  64% {
+    transform: scale(1.55, 0.28) translate(2px, 2px) rotate(14deg);
+  }
+
+  82% {
+    transform: scale(1.55, 0.25) translate(2px, 3px) rotate(16deg);
+  }
+
+  100% {
+    transform: scale(1) translate(0, 0) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="earthquake"] {
+    .weather-layer::before,
+    .logo-perfect {
+      animation: none !important;
+    }
+  }
+}

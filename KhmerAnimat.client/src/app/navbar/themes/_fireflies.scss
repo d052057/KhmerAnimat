@@ -1,0 +1,71 @@
+.navbar-weather[data-weather="fireflies"] {
+  background: linear-gradient(90deg, #101f17, #1b3224, #12241a);
+
+  // Warm yellow-green fireflies
+  .weather-layer::before {
+    inset: 0 0 -100px 0;
+    background-image:
+      radial-gradient(4px 4px at 45px 38px, rgba(212, 255, 80, 0.95) 20%, rgba(168, 230, 29, 0.35) 55%, transparent 75%),
+      radial-gradient(3.5px 3.5px at 165px 22px, rgba(235, 255, 110, 0.9) 20%, rgba(180, 240, 40, 0.3) 55%, transparent 75%),
+      radial-gradient(4px 4px at 275px 46px, rgba(198, 255, 70, 0.95) 20%, rgba(140, 210, 30, 0.35) 55%, transparent 75%);
+    background-size: 320px 100px;
+    animation:
+      riseFloat 6s linear infinite,
+      fireflyColorShiftA 3.2s ease-in-out infinite alternate;
+  }
+
+  // Offset amber-gold fireflies pulsing out of phase
+  .weather-layer::after {
+    inset: 0 0 -100px 0;
+    background-image:
+      radial-gradient(4px 4px at 105px 42px, rgba(255, 224, 90, 0.95) 20%, rgba(255, 179, 0, 0.35) 55%, transparent 75%),
+      radial-gradient(3.5px 3.5px at 225px 18px, rgba(255, 240, 120, 0.9) 20%, rgba(245, 190, 30, 0.3) 55%, transparent 75%);
+    background-size: 320px 100px;
+    animation:
+      riseFloat 7.5s linear infinite,
+      fireflyColorShiftB 2.7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fireflyColorShiftA {
+  0% {
+    opacity: 0.25;
+    filter: hue-rotate(0deg) brightness(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    filter: hue-rotate(-18deg) brightness(1.35);
+  }
+
+  100% {
+    opacity: 0.35;
+    filter: hue-rotate(12deg) brightness(1.1);
+  }
+}
+
+@keyframes fireflyColorShiftB {
+  0% {
+    opacity: 0.95;
+    filter: hue-rotate(0deg) brightness(1.3);
+  }
+
+  50% {
+    opacity: 0.2;
+    filter: hue-rotate(24deg) brightness(0.95);
+  }
+
+  100% {
+    opacity: 0.9;
+    filter: hue-rotate(-14deg) brightness(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="fireflies"] {
+    .weather-layer::before,
+    .weather-layer::after {
+      animation: none !important;
+    }
+  }
+}
