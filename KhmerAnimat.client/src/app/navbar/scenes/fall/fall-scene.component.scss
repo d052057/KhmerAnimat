@@ -1,0 +1,146 @@
+// Styles for the "fall" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="fall"] {
+  // Golden-hour sky above a brown forest floor
+  background: linear-gradient(180deg, #ff8f5a 0%, #ffb27a 45%, #ffd8a8 62%, #6d3b1f 63%, #4e2a14 100%);
+
+  // Small leaf flecks in the distance
+  .weather-layer::before {
+    background-image:
+      radial-gradient(5px 3px at 40px 30px, #ffcc80, transparent),
+      radial-gradient(6px 3.5px at 130px 70px, #ff8a65, transparent),
+      radial-gradient(4.5px 2.5px at 210px 45px, #ffe082, transparent);
+    background-size: 260px 100px;
+    animation: fallDrift 3.6s linear infinite;
+  }
+
+  .geese {
+    position: absolute;
+    left: 25%;
+    top: 5px;
+    width: 52px;
+    animation: geeseFly 36s linear infinite;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      animation: geeseBob 1.2s ease-in-out infinite alternate;
+    }
+  }
+
+  .leaf-fall {
+    position: absolute;
+    top: -16px;
+    opacity: 0;
+    z-index: 3;
+    filter: drop-shadow(0 1px 2px rgba(62, 18, 0, 0.4));
+    animation: leafSway 7s linear infinite;
+
+    svg {
+      display: block;
+    }
+  }
+
+  .tree-row {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    bottom: -3px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    z-index: 2;
+  }
+
+  .tree {
+    height: auto;
+    transform-origin: 50% 100%;
+    animation: treeSway 3.2s ease-in-out infinite alternate;
+
+    &:nth-child(2n) {
+      animation-delay: -1.1s;
+    }
+
+    &:nth-child(3n) {
+      animation-delay: -2s;
+    }
+  }
+
+  .leaf-pile {
+    position: absolute;
+    left: 71%;
+    bottom: -2px;
+    width: 30px;
+    height: auto;
+    z-index: 3;
+  }
+}
+
+@keyframes geeseFly {
+  from {
+    transform: translateX(-90px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes geeseBob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes leafSway {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  35% {
+    transform: translate(18px, 18px) rotate(100deg);
+  }
+
+  60% {
+    transform: translate(-8px, 38px) rotate(210deg);
+  }
+
+  85% {
+    opacity: 1;
+    transform: translate(14px, 58px) rotate(300deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(0, 76px) rotate(380deg);
+  }
+}
+
+@keyframes treeSway {
+  from {
+    transform: rotate(-1.2deg);
+  }
+
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="fall"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

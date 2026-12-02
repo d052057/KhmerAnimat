@@ -1,20 +1,6 @@
 @use 'logo.scss';
 @use 'themes/shared-keyframes';
 
-// Pure-CSS themes (no extra markup). Themes with markup are components in ./scenes/
-@use 'themes/cloudy';
-@use 'themes/windy';
-@use 'themes/rainy';
-@use 'themes/stormy';
-@use 'themes/earthquake';
-@use 'themes/starry';
-@use 'themes/aurora';
-@use 'themes/fireflies';
-@use 'themes/matrix';
-@use 'themes/spring';
-@use 'themes/summer';
-@use 'themes/fall';
-@use 'themes/olympic';
 
 .navbar-weather {
   --effect-scale: 1;

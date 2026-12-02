@@ -2,28 +2,67 @@
   [style.--effect-scale]="effectScale()" [attr.data-swipe]="swipeDirection()">
   <!-- Isolated animation layer (prevents clipping dropdowns or blocking clicks) -->
   <div class="weather-layer">
-    <!-- Themes with extra markup are small components in ./scenes/<theme>/ -->
+    <!-- Every theme is a small component in ./scenes/<theme>/ -->
     @switch (currentTheme()) {
-    @case ('fall-summer-swipe') {
-      <app-fall-summer-swipe-scene />
-    }
-    @case ('underwater') {
-      <app-underwater-scene />
-    }
-    @case ('water-festival') {
-      <app-water-festival-scene />
-    }
-    @case ('thanksgiving') {
-      <app-thanksgiving-scene />
-    }
     @case ('sunny') {
       <app-sunny-scene />
+    }
+    @case ('cloudy') {
+      <app-cloudy-scene />
+    }
+    @case ('windy') {
+      <app-windy-scene />
+    }
+    @case ('rainy') {
+      <app-rainy-scene />
+    }
+    @case ('stormy') {
+      <app-stormy-scene />
     }
     @case ('snowy') {
       <app-snowy-scene />
     }
+    @case ('earthquake') {
+      <app-earthquake-scene />
+    }
+    @case ('starry') {
+      <app-starry-scene />
+    }
+    @case ('aurora') {
+      <app-aurora-scene />
+    }
+    @case ('fireflies') {
+      <app-fireflies-scene />
+    }
+    @case ('underwater') {
+      <app-underwater-scene />
+    }
+    @case ('matrix') {
+      <app-matrix-scene />
+    }
+    @case ('spring') {
+      <app-spring-scene />
+    }
+    @case ('summer') {
+      <app-summer-scene />
+    }
+    @case ('fall') {
+      <app-fall-scene />
+    }
+    @case ('fall-summer-swipe') {
+      <app-fall-summer-swipe-scene />
+    }
     @case ('christmas') {
       <app-christmas-scene />
+    }
+    @case ('thanksgiving') {
+      <app-thanksgiving-scene />
+    }
+    @case ('water-festival') {
+      <app-water-festival-scene />
+    }
+    @case ('olympic') {
+      <app-olympic-scene />
     }
     }
   </div>

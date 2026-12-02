@@ -5,3 +5,4 @@
   (Used for the Thanksgiving logo and the running turkey. Keep this credit, and consider linking it from a public credits page.)
 
 Everything else in this folder was drawn for this project.
+(The jets in the Cloudy theme are generic Boeing-style airliners; they carry no airline logos or trademarks.)

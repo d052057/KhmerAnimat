@@ -1,0 +1,63 @@
+<div class="sun">
+  <img class="sun-rays" src="svg/summer/sun-rays.svg" alt="" />
+  <img class="sun-core" src="svg/summer/sun-core.svg" alt="" />
+</div>
+
+@for (g of gulls; track $index) {
+<div class="gull" [style.top.px]="g.top" [style.width.px]="g.size" [style.animation-duration.s]="g.dur"
+  [style.animation-delay.s]="g.delay">
+  <svg viewBox="0 0 30 14">
+    <path class="wing-l" d="M15 8 C10 1 5 1 0 5 C6 4.5 10 7 15 10 Z" fill="#fff" stroke="#b0bec5" stroke-width="0.5" />
+    <path class="wing-r" d="M15 8 C20 1 25 1 30 5 C24 4.5 20 7 15 10 Z" fill="#fff" stroke="#b0bec5" stroke-width="0.5" />
+    <ellipse cx="15" cy="9" rx="2.6" ry="2" fill="#eceff1" />
+    <path d="M17 8.6 L20 9.3 L17 10 Z" fill="#ffb300" />
+  </svg>
+</div>
+}
+
+<div class="boat">
+  <img src="svg/summer/sailboat.svg" alt="" />
+</div>
+
+<div class="wave-track wave-back">
+  <div class="wave-slide">
+    <img src="svg/summer/wave-back.svg" alt="" />
+    <img src="svg/summer/wave-back.svg" alt="" />
+  </div>
+</div>
+<div class="wave-track wave-front">
+  <div class="wave-slide">
+    <img src="svg/summer/wave-front.svg" alt="" />
+    <img src="svg/summer/wave-front.svg" alt="" />
+  </div>
+</div>
+
+<img class="palm" src="svg/summer/palm.svg" alt="" />
+<img class="beach-ball" src="svg/summer/beach-ball.svg" alt="" />
+
+@for (g of bikeGroups; track $index) {
+<div class="bike-group" [style.color]="g.color" [style.bottom.px]="g.bottom" [style.--range]="g.range + 'vw'"
+  [style.animation-duration.s]="g.dur" [style.animation-delay.s]="g.delay">
+  @for (r of g.riders; track r) {
+  <svg class="cyclist" viewBox="0 0 40 28" [style.animation-delay.s]="r * -0.13">
+    <g class="wheel">
+      <circle cx="9" cy="20" r="6.5" fill="none" stroke="#263238" stroke-width="1.6" />
+      <path d="M9 13.5V26.5M2.5 20H15.5M4.4 15.4L13.6 24.6M13.6 15.4L4.4 24.6" stroke="#78909c" stroke-width="0.6" />
+    </g>
+    <g class="wheel">
+      <circle cx="31" cy="20" r="6.5" fill="none" stroke="#263238" stroke-width="1.6" />
+      <path d="M31 13.5V26.5M24.5 20H37.5M26.4 15.4L35.6 24.6M35.6 15.4L26.4 24.6" stroke="#78909c" stroke-width="0.6" />
+    </g>
+    <path d="M9 20L15 11H26L31 20M15 11L19 20L26 11M19 20H9" fill="none" stroke="currentColor" stroke-width="1.5"
+      stroke-linejoin="round" />
+    <path d="M13 9.5H17M26 11L27.5 7.5H30" stroke="#263238" stroke-width="1.5" stroke-linecap="round" fill="none" />
+    <g class="leg leg-back"><path d="M16 10L19 20.5" stroke="#455a64" stroke-width="2" stroke-linecap="round" /></g>
+    <path d="M16 10L24 4.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+    <g class="leg leg-front"><path d="M16 10L19 20.5" stroke="#263238" stroke-width="2" stroke-linecap="round" /></g>
+    <path d="M23.5 5.5L28.5 8.5" stroke="#ffcc80" stroke-width="1.6" stroke-linecap="round" />
+    <circle cx="26.8" cy="2.9" r="2.6" fill="#ffcc80" />
+    <path d="M24.2 2.9A2.6 2.6 0 0 1 29.4 2.9Z" fill="#fff" stroke="#cfd8dc" stroke-width="0.4" />
+  </svg>
+  }
+</div>
+}

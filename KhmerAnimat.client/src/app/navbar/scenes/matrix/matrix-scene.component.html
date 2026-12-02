@@ -1,0 +1,4 @@
+@for (c of columns; track $index) {
+<div class="mx-col" [style.left.%]="c.left" [style.font-size.px]="c.size" [style.animation-duration.s]="c.dur"
+  [style.animation-delay.s]="c.delay">{{ c.text }}<b>{{ c.head }}</b></div>
+}

@@ -1,0 +1,16 @@
+<div class="sun-peek"></div>
+
+@for (p of planes; track $index) {
+<div class="plane" [class.plane-rtl]="p.dir === 'rtl'" [style.top.px]="p.top" [style.width.px]="p.w"
+  [style.z-index]="p.front ? 3 : 1" [style.animation-duration.s]="p.dur" [style.animation-delay.s]="p.delay">
+  <div class="plane-inner">
+    <span class="contrail"></span>
+    <img class="plane-img" [src]="'svg/cloudy/jet-' + p.model + '.svg'" alt="" />
+  </div>
+</div>
+}
+
+@for (c of clouds; track $index) {
+<img class="cloud" [src]="'svg/cloudy/' + c.file + '.svg'" [style.top.px]="c.top" [style.width.px]="c.w"
+  [style.opacity]="c.opacity" [style.animation-duration.s]="c.dur" [style.animation-delay.s]="c.delay" alt="" />
+}

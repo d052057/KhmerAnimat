@@ -1,0 +1,20 @@
+<span class="beam beam-1"></span>
+<span class="beam beam-2"></span>
+
+<img class="rings" src="svg/olympic/rings.svg" alt="" />
+
+<div class="torch">
+  <img class="flame" src="svg/olympic/flame.svg" alt="" />
+  <img class="torch-body" src="svg/olympic/torch.svg" alt="" />
+</div>
+
+<div class="medals">
+  <img class="medal" src="svg/olympic/medal-gold.svg" alt="" />
+  <img class="medal" src="svg/olympic/medal-silver.svg" alt="" />
+  <img class="medal" src="svg/olympic/medal-bronze.svg" alt="" />
+</div>
+
+@for (c of confetti; track $index) {
+<i class="confetti" [style.left.%]="c.left" [style.background]="c.color" [style.width.px]="c.w"
+  [style.height.px]="c.h" [style.animation-duration.s]="c.dur" [style.animation-delay.s]="c.delay"></i>
+}

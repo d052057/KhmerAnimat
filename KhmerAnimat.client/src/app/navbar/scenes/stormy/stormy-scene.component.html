@@ -1,0 +1,9 @@
+@for (b of bolts; track $index) {
+<img class="bolt" src="svg/stormy/bolt.svg" [style.left.%]="b.left" [style.height.px]="b.h"
+  [style.animation-duration.s]="b.dur" [style.animation-delay.s]="b.delay" alt="" />
+}
+
+@for (c of clouds; track $index) {
+<img class="storm-cloud" [src]="'svg/stormy/' + c.file + '.svg'" [style.top.px]="c.top" [style.width.px]="c.w"
+  [style.animation-duration.s]="c.dur" [style.animation-delay.s]="c.delay" alt="" />
+}

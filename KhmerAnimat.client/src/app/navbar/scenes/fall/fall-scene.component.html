@@ -1,0 +1,20 @@
+<div class="geese">
+  <img src="svg/fall/geese.svg" alt="" />
+</div>
+
+@for (l of leaves; track $index) {
+<div class="leaf-fall" [style.left.%]="l.left" [style.color]="l.color" [style.animation-duration.s]="l.dur"
+  [style.animation-delay.s]="l.delay">
+  <svg viewBox="0 0 24 24" [attr.width]="l.size" [attr.height]="l.size" fill="currentColor">
+    <path
+      d="M12 1L9.5 6.5L5 5.5L7 10.5L2 12.5L6.5 15L5.5 18L11 16.5V23H13V16.5L18.5 18L17.5 15L22 12.5L17 10.5L19 5.5L14.5 6.5L12 1Z" />
+  </svg>
+</div>
+}
+
+<div class="tree-row">
+  @for (t of trees; track $index) {
+  <img class="tree" [src]="'svg/fall/' + t.file + '.svg'" [style.width.px]="t.w" alt="" />
+  }
+</div>
+<img class="leaf-pile" src="svg/fall/leaf-pile.svg" alt="" />

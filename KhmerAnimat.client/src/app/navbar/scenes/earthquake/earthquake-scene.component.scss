@@ -1,0 +1,241 @@
+// Styles for the "earthquake" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="earthquake"] {
+  // Dusty brown sky
+  background: linear-gradient(180deg, #5d4037 0%, #7b5e50 60%, #a1887f 100%);
+
+  // Falling grit
+  .weather-layer::before {
+    background-image:
+      radial-gradient(2px 2px at 40px 25px, rgba(215, 204, 200, 0.7), transparent),
+      radial-gradient(3px 3px at 140px 70px, rgba(188, 170, 164, 0.6), transparent);
+    background-size: 200px 100px;
+    animation: fallDrift 1.5s linear infinite;
+  }
+
+  // Row of small buildings that shake, then collapse (same 3.2s cycle as the logo)
+  .eq-row {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    bottom: 5px;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    z-index: 2;
+  }
+
+  .bldg {
+    transform-origin: 50% 100%;
+    animation: bldgQuake 3.2s ease-in-out infinite;
+
+    img {
+      display: block;
+      animation: bldgJitter 0.12s linear infinite alternate;
+    }
+  }
+
+  .ground {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    height: 8px;
+    bottom: -1px;
+    z-index: 3;
+  }
+
+  .rock {
+    position: absolute;
+    top: -14px;
+    opacity: 0;
+    z-index: 3;
+    animation: rockFall 2.4s ease-in infinite;
+  }
+
+  .dust {
+    position: absolute;
+    bottom: 4px;
+    width: 46px;
+    height: 20px;
+    margin-left: -23px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(215, 204, 200, 0.8), rgba(215, 204, 200, 0) 70%);
+    opacity: 0;
+    z-index: 4;
+    animation: dustPuff 3.2s ease-out infinite;
+  }
+
+  // The logo shakes and collapses too
+  .logo-perfect {
+    transform-origin: bottom center;
+    animation: logoQuakeCollapse 3.2s ease-in-out infinite;
+  }
+}
+
+@keyframes bldgQuake {
+  0%,
+  10% {
+    transform: none;
+  }
+
+  14% {
+    transform: rotate(-2deg);
+  }
+
+  20% {
+    transform: rotate(2.5deg);
+  }
+
+  26% {
+    transform: rotate(-3deg);
+  }
+
+  32% {
+    transform: rotate(3deg);
+  }
+
+  38% {
+    transform: rotate(-3deg);
+  }
+
+  44% {
+    transform: rotate(3deg);
+  }
+
+  50% {
+    transform: rotate(-2deg);
+  }
+
+  56% {
+    transform: rotate(1deg);
+  }
+
+  64% {
+    transform: scale(1, 0.3) rotate(4deg);
+  }
+
+  82% {
+    transform: scale(1.06, 0.26) rotate(6deg);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes bldgJitter {
+  from {
+    transform: translateX(-1px);
+  }
+
+  to {
+    transform: translateX(1px);
+  }
+}
+
+@keyframes rockFall {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) rotate(0deg);
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(62px) rotate(300deg);
+  }
+}
+
+@keyframes dustPuff {
+  0%,
+  58% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  66% {
+    opacity: 0.9;
+    transform: scale(0.7);
+  }
+
+  90% {
+    opacity: 0.5;
+    transform: scale(1.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes logoQuakeCollapse {
+  0% {
+    transform: scale(1) translate(0, 0) rotate(0deg);
+  }
+
+  12% {
+    transform: scale(1.45) translate(0, 0) rotate(0deg);
+  }
+
+  18% {
+    transform: scale(1.45) translate(-3px, 1px) rotate(-5deg);
+  }
+
+  24% {
+    transform: scale(1.45) translate(3px, -1px) rotate(5deg);
+  }
+
+  30% {
+    transform: scale(1.45) translate(-4px, 0px) rotate(-6deg);
+  }
+
+  36% {
+    transform: scale(1.45) translate(4px, 1px) rotate(6deg);
+  }
+
+  42% {
+    transform: scale(1.45) translate(-3px, -1px) rotate(-4deg);
+  }
+
+  48% {
+    transform: scale(1.45) translate(3px, 1px) rotate(4deg);
+  }
+
+  54% {
+    transform: scale(1.45) translate(-2px, 0px) rotate(-2deg);
+  }
+
+  64% {
+    transform: scale(1.55, 0.28) translate(2px, 2px) rotate(14deg);
+  }
+
+  82% {
+    transform: scale(1.55, 0.25) translate(2px, 3px) rotate(16deg);
+  }
+
+  100% {
+    transform: scale(1) translate(0, 0) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="earthquake"] {
+    .weather-layer::before,
+    .weather-layer *,
+    .logo-perfect {
+      animation: none !important;
+    }
+
+    .rock,
+    .dust {
+      display: none;
+    }
+  }
+}

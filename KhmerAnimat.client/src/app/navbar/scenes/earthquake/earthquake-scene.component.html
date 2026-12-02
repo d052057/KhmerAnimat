@@ -1,0 +1,19 @@
+<div class="eq-row">
+  @for (b of buildings; track $index) {
+  <div class="bldg" [style.animation-delay.s]="b.delay">
+    <img [src]="'svg/earthquake/' + b.file + '.svg'" [style.width.px]="b.w" [style.height.px]="b.h"
+      [style.animation-delay.s]="-b.delay" alt="" />
+  </div>
+  }
+</div>
+
+<img class="ground" src="svg/earthquake/ground-cracks.svg" alt="" />
+
+@for (r of rocks; track $index) {
+<img class="rock" [src]="'svg/earthquake/' + r.file + '.svg'" [style.left.%]="r.left" [style.width.px]="r.size"
+  [style.height.px]="r.size" [style.animation-duration.s]="r.dur" [style.animation-delay.s]="r.delay" alt="" />
+}
+
+@for (d of dust; track d) {
+<span class="dust" [style.left.%]="d"></span>
+}

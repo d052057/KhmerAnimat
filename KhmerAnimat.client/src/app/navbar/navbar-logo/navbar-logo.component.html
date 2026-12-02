@@ -1,9 +1,9 @@
 <svg class="logo-perfect" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"
-  [style.--logo-size]="decoration() ? '38px' : null">
+  [style.--logo-size]="decoration() ? '38px' : null" [style.filter]="decoration()?.filter ?? null">
   @if (decoration(); as art) {
-  <image [attr.href]="art" x="0" y="0" width="120" height="120" aria-hidden="true" />
+  <image [attr.href]="art.src" x="0" y="0" width="120" height="120" aria-hidden="true" />
   }
-  <g id="svg_1" fill="currentColor" stroke="currentColor">
+  <g id="svg_1" fill="currentColor" stroke="currentColor" [style.color]="decoration()?.markColor ?? null">
     <path stroke-width="6" d="M20 35 Q20 36 20 35 L40 85 L60 20 L80 85 L100 35 Q100 36 100 35" fill="none"
       stroke-linejoin="round"></path>
     <path stroke-width="1" d="M40 90 h-20 l10 -30 z"></path>

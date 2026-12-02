@@ -1,0 +1,11 @@
+@for (c of clouds; track $index) {
+<img class="rain-cloud" [src]="'svg/rainy/' + c.file + '.svg'" [style.top.px]="c.top" [style.width.px]="c.w"
+  [style.animation-duration.s]="c.dur" [style.animation-delay.s]="c.delay" alt="" />
+}
+
+<div class="puddle"></div>
+@for (r of ripples; track $index) {
+<span class="ripple" [style.left.%]="r.left" [style.animation-delay.s]="r.delay"></span>
+}
+
+<img class="umbrella" src="svg/rainy/umbrella.svg" alt="" />

@@ -1,0 +1,11 @@
+<span class="moon"></span>
+
+@for (f of flies; track $index) {
+<span class="fly" [style.left.%]="f.left" [style.top.px]="f.top" [style.width.px]="f.size"
+  [style.height.px]="f.size" [style]="f.style"></span>
+}
+
+<img class="jar" src="svg/fireflies/jar.svg" alt="" />
+<span class="jar-glow"></span>
+<img class="grass grass-back" src="svg/common/grass-dark.svg" alt="" />
+<img class="grass grass-front" src="svg/common/grass-dark.svg" alt="" />

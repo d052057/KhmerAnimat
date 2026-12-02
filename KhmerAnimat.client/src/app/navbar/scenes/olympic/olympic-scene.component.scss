@@ -1,0 +1,179 @@
+// Styles for the "olympic" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="olympic"] {
+  // Stadium at night under the floodlights
+  background: radial-gradient(ellipse at 50% 0%, #1d3a6d 0%, #101c3a 55%, #0a1226 100%);
+
+  // Rising gold sparkles
+  .weather-layer::after {
+    inset: 0 0 -100px 0;
+    background-image:
+      radial-gradient(2px 2px at 50px 40px, #ffd700, transparent),
+      radial-gradient(2.5px 2.5px at 170px 25px, #ffab00, transparent),
+      radial-gradient(2px 2px at 280px 45px, #ffe57f, transparent);
+    background-size: 320px 100px;
+    animation: riseFloat 3.5s linear infinite;
+  }
+
+  // Floodlight beams sweeping over the crowd
+  .beam {
+    position: absolute;
+    top: -10px;
+    width: 46px;
+    height: 96px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));
+    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 0;
+    animation: beamSweep 6s ease-in-out infinite alternate;
+  }
+
+  .beam-1 {
+    left: 38%;
+  }
+
+  .beam-2 {
+    left: 62%;
+    animation-direction: alternate-reverse;
+    animation-duration: 7.5s;
+  }
+
+  // The five rings, glowing
+  .rings {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 104px;
+    height: auto;
+    margin-left: -52px;
+    animation: ringsGlow 2.6s ease-in-out infinite alternate;
+  }
+
+  // Olympic flame
+  .torch {
+    position: absolute;
+    left: 30%;
+    bottom: 1px;
+    width: 18px;
+    height: 56px;
+    z-index: 2;
+  }
+
+  .torch-body {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 18px;
+    height: auto;
+  }
+
+  .flame {
+    position: absolute;
+    left: 2px;
+    top: -2px;
+    width: 14px;
+    height: auto;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 0 6px rgba(255, 152, 0, 0.9));
+    animation: flameFlicker 0.35s ease-in-out infinite alternate;
+  }
+
+  // Medals swinging on their ribbons
+  .medals {
+    position: absolute;
+    left: 66%;
+    top: -2px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .medal {
+    width: 17px;
+    height: auto;
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+    animation: medalSwing 2.2s ease-in-out infinite alternate;
+
+    &:nth-child(2) {
+      animation-delay: -0.7s;
+    }
+
+    &:nth-child(3) {
+      animation-delay: -1.4s;
+    }
+  }
+
+  .confetti {
+    position: absolute;
+    top: -8px;
+    opacity: 0;
+    z-index: 3;
+    animation: confettiFall 4s linear infinite;
+  }
+}
+
+@keyframes beamSweep {
+  from {
+    transform: rotate(-30deg);
+    opacity: 0.55;
+  }
+
+  to {
+    transform: rotate(30deg);
+    opacity: 1;
+  }
+}
+
+@keyframes ringsGlow {
+  from {
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.35));
+  }
+
+  to {
+    filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.9));
+  }
+}
+
+@keyframes flameFlicker {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+
+  to {
+    transform: scale(0.9, 1.14) rotate(3deg);
+  }
+}
+
+@keyframes medalSwing {
+  from {
+    transform: rotate(-9deg);
+  }
+
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes confettiFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, -4px) rotate(0deg);
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(18px, 70px) rotate(540deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="olympic"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

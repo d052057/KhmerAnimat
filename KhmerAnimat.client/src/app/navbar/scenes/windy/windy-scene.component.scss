@@ -1,0 +1,168 @@
+// Styles for the "windy" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="windy"] {
+  // Breezy day: blue-grey sky
+  background: linear-gradient(180deg, #4f7da3 0%, #7fb0d1 55%, #b6d6e8 100%);
+
+  // Thin fast streaks across the whole bar
+  .weather-layer::before {
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent),
+      linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    background-size: 180px 2px, 240px 1px;
+    background-position: 0 18px, 60px 42px;
+    background-repeat: repeat-x;
+    animation: windGust 1.1s linear infinite;
+  }
+
+  // Curly wind swirls
+  .swirl {
+    position: absolute;
+    left: 25%;
+    height: auto;
+    opacity: 0;
+    animation: windSwirl 2.6s linear infinite;
+  }
+
+  // Leaves tumbling in the wind
+  .gust-leaf {
+    position: absolute;
+    left: 25%;
+    filter: drop-shadow(0 1px 1px rgba(0, 40, 60, 0.35));
+    animation: leafGust 7s linear infinite;
+
+    svg {
+      display: block;
+    }
+  }
+
+  // Kite dancing across the sky
+  .kite-wrap {
+    position: absolute;
+    left: 25%;
+    top: 2px;
+    width: 24px;
+    animation: kiteFly 24s linear infinite;
+  }
+
+  .kite {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 25%;
+    animation: kiteSway 1.6s ease-in-out infinite alternate;
+  }
+
+  // Grass bending in the wind
+  .grass {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    height: 12px;
+    bottom: -1px;
+    z-index: 2;
+    transform-origin: 50% 100%;
+    animation: grassSway 1.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes windGust {
+  from {
+    transform: translateX(-180px);
+  }
+
+  to {
+    transform: translateX(180px);
+  }
+}
+
+@keyframes windSwirl {
+  0% {
+    opacity: 0;
+    transform: translateX(-70px);
+  }
+
+  15%,
+  85% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes leafGust {
+  0% {
+    transform: translate(-30px, 0) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(26vw, -10px) rotate(180deg);
+  }
+
+  50% {
+    transform: translate(52vw, 12px) rotate(360deg);
+  }
+
+  75% {
+    transform: translate(78vw, -8px) rotate(540deg);
+  }
+
+  100% {
+    transform: translate(104vw, 6px) rotate(720deg);
+  }
+}
+
+@keyframes kiteFly {
+  0% {
+    transform: translate(-60px, 6px);
+  }
+
+  25% {
+    transform: translate(26vw, -2px);
+  }
+
+  50% {
+    transform: translate(52vw, 10px);
+  }
+
+  75% {
+    transform: translate(78vw, 0);
+  }
+
+  100% {
+    transform: translate(104vw, 6px);
+  }
+}
+
+@keyframes kiteSway {
+  from {
+    transform: rotate(-14deg);
+  }
+
+  to {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes grassSway {
+  from {
+    transform: skewX(-4deg);
+  }
+
+  to {
+    transform: skewX(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="windy"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

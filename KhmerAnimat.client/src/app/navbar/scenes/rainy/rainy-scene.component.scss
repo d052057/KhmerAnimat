@@ -1,0 +1,115 @@
+// Styles for the "rainy" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="rainy"] {
+  // Wet grey sky, lighter near the ground
+  background: linear-gradient(180deg, #2b3a42 0%, #455a64 60%, #607d8b 100%);
+
+  // Big drops
+  .weather-layer::before {
+    background-image:
+      radial-gradient(3px 14px at 30px 20px, rgba(174, 214, 241, 0.9), transparent),
+      radial-gradient(2.5px 16px at 110px 60px, rgba(174, 214, 241, 0.75), transparent),
+      radial-gradient(3.5px 15px at 190px 35px, rgba(174, 214, 241, 0.95), transparent),
+      radial-gradient(2.5px 13px at 70px 80px, rgba(174, 214, 241, 0.8), transparent),
+      radial-gradient(3px 15px at 155px 15px, rgba(174, 214, 241, 0.85), transparent);
+    background-size: 250px 100px;
+    animation: fallRain 0.55s linear infinite;
+  }
+
+  // Fine fast drizzle behind them
+  .weather-layer::after {
+    background-image:
+      radial-gradient(1.4px 9px at 20px 30px, rgba(207, 226, 243, 0.6), transparent),
+      radial-gradient(1.4px 10px at 95px 70px, rgba(207, 226, 243, 0.5), transparent),
+      radial-gradient(1.4px 9px at 150px 10px, rgba(207, 226, 243, 0.55), transparent);
+    background-size: 170px 100px;
+    animation: fallRain 0.38s linear infinite;
+  }
+
+  .rain-cloud {
+    position: absolute;
+    left: 25%;
+    height: auto;
+    z-index: 1;
+    animation: rainCloudDrift 90s linear infinite;
+  }
+
+  // Puddle along the bottom edge
+  .puddle {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    bottom: 0;
+    height: 7px;
+    background: linear-gradient(180deg, rgba(144, 164, 174, 0.6), rgba(55, 71, 79, 0.95));
+    box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.25);
+    z-index: 2;
+  }
+
+  .ripple {
+    position: absolute;
+    bottom: 1px;
+    width: 22px;
+    height: 6px;
+    margin-left: -11px;
+    border: 1px solid rgba(207, 216, 220, 0.85);
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 3;
+    animation: rippleGrow 1.8s ease-out infinite;
+  }
+
+  // Someone's red umbrella
+  .umbrella {
+    position: absolute;
+    left: 37%;
+    bottom: 5px;
+    width: 30px;
+    height: auto;
+    z-index: 3;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
+    animation: umbrellaTilt 2.4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes rainCloudDrift {
+  from {
+    transform: translateX(-170px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes rippleGrow {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+@keyframes umbrellaTilt {
+  from {
+    transform: rotate(-6deg);
+  }
+
+  to {
+    transform: rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="rainy"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

@@ -1,0 +1,119 @@
+// Styles for the "stormy" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="stormy"] {
+  background: linear-gradient(180deg, #0b0f12 0%, #1c262c 60%, #2c3b43 100%);
+
+  // Hard rain
+  .weather-layer::before {
+    background-image:
+      radial-gradient(1.5px 14px at 25px 15px, rgba(174, 214, 241, 0.85), transparent),
+      radial-gradient(1.5px 16px at 120px 55px, rgba(174, 214, 241, 0.7), transparent),
+      radial-gradient(1.5px 14px at 200px 30px, rgba(174, 214, 241, 0.9), transparent),
+      radial-gradient(1.5px 15px at 70px 85px, rgba(174, 214, 241, 0.75), transparent);
+    background-size: 230px 100px;
+    animation: fallRain 0.4s linear infinite;
+  }
+
+  // Whole-sky flash
+  .weather-layer::after {
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    opacity: 0;
+    z-index: 5;
+    animation: lightningFlash 5s infinite;
+  }
+
+  .storm-cloud {
+    position: absolute;
+    left: 25%;
+    height: auto;
+    z-index: 2;
+    animation:
+      stormCloudDrift 70s linear infinite,
+      stormCloudFlash 5s infinite;
+  }
+
+  .bolt {
+    position: absolute;
+    top: 6px;
+    width: auto;
+    opacity: 0;
+    z-index: 4;
+    filter: drop-shadow(0 0 6px #fff59d) drop-shadow(0 0 12px rgba(255, 238, 88, 0.8));
+    animation: boltStrike 5s infinite;
+  }
+}
+
+@keyframes lightningFlash {
+  0%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+
+  93%,
+  95% {
+    opacity: 0.6;
+  }
+
+  94% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes boltStrike {
+  0%,
+  92%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  93%,
+  95% {
+    opacity: 1;
+  }
+
+  94% {
+    opacity: 0.15;
+  }
+}
+
+// Clouds light up from inside when lightning strikes
+@keyframes stormCloudFlash {
+  0%,
+  92%,
+  96%,
+  100% {
+    filter: brightness(1);
+  }
+
+  93%,
+  95% {
+    filter: brightness(2.6);
+  }
+}
+
+@keyframes stormCloudDrift {
+  from {
+    transform: translateX(-180px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="stormy"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+
+    .weather-layer::after,
+    .bolt {
+      display: none;
+    }
+  }
+}

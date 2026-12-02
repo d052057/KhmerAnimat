@@ -1,0 +1,65 @@
+// Styles for the "matrix" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="matrix"] {
+  background: radial-gradient(ellipse at 50% 100%, #04200b 0%, #010a03 55%, #000 100%);
+
+  // Falling code: dim green tail, bright white-green head
+  .mx-col {
+    position: absolute;
+    top: 0;
+    width: 1em;
+    line-height: 1.05;
+    text-align: center;
+    white-space: pre;
+    color: #00e676;
+    font-family: 'MS Gothic', 'Noto Sans Mono CJK JP', ui-monospace, monospace;
+    text-shadow: 0 0 4px rgba(0, 230, 118, 0.8);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 75%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 75%);
+    animation:
+      matrixFall 2.4s linear infinite,
+      matrixFlicker 0.18s steps(2) infinite;
+
+    b {
+      font-weight: 400;
+      color: #e8fff0;
+      text-shadow: 0 0 6px #fff, 0 0 12px #00e676;
+    }
+  }
+
+  // Old CRT scan lines
+  .weather-layer::after {
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px);
+    z-index: 5;
+  }
+}
+
+@keyframes matrixFall {
+  from {
+    transform: translateY(-130px);
+  }
+
+  to {
+    transform: translateY(66px);
+  }
+}
+
+@keyframes matrixFlicker {
+  from {
+    opacity: 0.8;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="matrix"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

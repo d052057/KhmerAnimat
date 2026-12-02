@@ -1,0 +1,126 @@
+// Styles for the "cloudy" theme scene. They are loaded the first time the scene is shown.
+.navbar-weather[data-weather="cloudy"] {
+  // Overcast sky, a little lighter toward the bottom
+  background: linear-gradient(180deg, #607d8b 0%, #8fa4af 55%, #b0bec5 100%);
+
+  // Pale sun trying to break through
+  .sun-peek {
+    position: absolute;
+    left: 62%;
+    top: -30px;
+    width: 130px;
+    height: 90px;
+    background: radial-gradient(ellipse, rgba(255, 249, 196, 0.55) 0%, rgba(255, 249, 196, 0) 70%);
+    animation: cloudyGlow 6s ease-in-out infinite alternate;
+  }
+
+  .cloud {
+    position: absolute;
+    left: 25%; // = left edge of the visible navbar
+    height: auto;
+    filter: drop-shadow(0 2px 3px rgba(38, 50, 56, 0.25));
+    z-index: 2;
+    animation: cloudDrift 60s linear infinite;
+  }
+
+  // Airliners cruising across the sky, each trailing a contrail
+  .plane {
+    position: absolute;
+    left: 25%;
+    animation: planeLtr 22s linear infinite;
+  }
+
+  .plane-rtl {
+    animation-name: planeRtl;
+  }
+
+  .plane-inner {
+    position: relative;
+    width: 100%;
+  }
+
+  // Planes flying right-to-left are mirrored, including their contrail
+  .plane-rtl .plane-inner {
+    transform: scaleX(-1);
+  }
+
+  .plane-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 2px 2px rgba(38, 50, 56, 0.3));
+    animation: planeBob 3.2s ease-in-out infinite alternate;
+  }
+
+  .contrail {
+    position: absolute;
+    right: 94%;
+    top: 50%;
+    width: 220%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.85));
+  }
+}
+
+@keyframes planeLtr {
+  from {
+    transform: translateX(-260px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes planeRtl {
+  from {
+    transform: translateX(104vw);
+  }
+
+  to {
+    transform: translateX(-260px);
+  }
+}
+
+@keyframes planeBob {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+
+  to {
+    transform: translateY(2px) rotate(1deg);
+  }
+}
+
+@keyframes cloudDrift {
+  from {
+    transform: translateX(-160px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes cloudyGlow {
+  from {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="cloudy"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

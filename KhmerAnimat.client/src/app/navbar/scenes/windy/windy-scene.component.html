@@ -1,0 +1,20 @@
+@for (s of swirls; track $index) {
+<img class="swirl" src="svg/windy/swirl.svg" [style.top.px]="s.top" [style.width.px]="s.w"
+  [style.animation-duration.s]="s.dur" [style.animation-delay.s]="s.delay" alt="" />
+}
+
+@for (l of leaves; track $index) {
+<div class="gust-leaf" [style.top.px]="l.top" [style.color]="l.color" [style.animation-duration.s]="l.dur"
+  [style.animation-delay.s]="l.delay">
+  <svg viewBox="0 0 24 24" [attr.width]="l.size" [attr.height]="l.size" fill="currentColor">
+    <path d="M12 2 C5 6 3 14 12 22 C21 14 19 6 12 2 Z" />
+    <path d="M12 5 V21" stroke="rgba(0,0,0,0.35)" stroke-width="1" fill="none" />
+  </svg>
+</div>
+}
+
+<div class="kite-wrap">
+  <img class="kite" src="svg/windy/kite.svg" alt="" />
+</div>
+
+<img class="grass" src="svg/common/grass-green.svg" alt="" />
