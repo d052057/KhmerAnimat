@@ -1,8 +1,14 @@
 <span class="moon"></span>
 
 @for (f of flies; track $index) {
-<span class="fly" [style.left.%]="f.left" [style.top.px]="f.top" [style.width.px]="f.size"
-  [style.height.px]="f.size" [style]="f.style"></span>
+<span class="fly-path" [class]="'fly-' + f.kind + (f.dir === 'rtl' ? ' fly-rtl' : '')" [style.left.%]="f.left"
+  [style.top.px]="f.top" [style.animation-duration.s]="f.dur" [style.animation-delay.s]="f.delay"
+  [style.--lx]="(f.lx ?? 24) + 'px'" [style.--ly]="(f.ly ?? 12) + 'px'" [style.--rx]="(f.rx ?? 0) + 'px'">
+  <span class="fly-wave" [style.animation-duration.s]="f.wave">
+    <span class="fly" [style.--c]="f.color" [style.--s]="f.size + 'px'" [style.width.px]="f.size"
+      [style.height.px]="f.size" [style.animation-duration.s]="f.blink" [style.animation-delay.s]="f.blinkDelay"></span>
+  </span>
+</span>
 }
 
 <img class="jar" src="svg/fireflies/jar.svg" alt="" />

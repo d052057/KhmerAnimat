@@ -70,6 +70,146 @@
     filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.4));
     animation: umbrellaTilt 2.4s ease-in-out infinite alternate;
   }
+
+  // People hurrying through the rain under umbrellas of every colour
+  .crowd {
+    position: absolute;
+    left: 25%;
+    z-index: 4;
+    transform-origin: 50% 100%;
+  }
+
+  .crowd-ltr {
+    animation: crowdLtr 30s linear infinite;
+  }
+
+  .crowd-rtl {
+    animation: crowdRtl 30s linear infinite;
+  }
+
+  // Runs out, turns around (mirrored) and runs back
+  .crowd-bounce {
+    animation: crowdBounce 16s ease-in-out infinite;
+  }
+
+  // Walking right-to-left: mirror the people so they face the way they go
+  .crowd-rtl .crowd-inner {
+    transform: scaleX(-1);
+  }
+
+  .crowd-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .person {
+    flex: none;
+    height: auto;
+    overflow: visible;
+    transform-origin: 50% 100%;
+    animation: personBob 0.5s ease-in-out infinite alternate;
+
+    .coat {
+      fill: var(--coat, #455a64);
+    }
+
+    .coat-stroke {
+      stroke: var(--coat, #455a64);
+    }
+
+    // Legs swing around the hip: slow walk, fast run
+    .leg {
+      transform-box: view-box;
+      transform-origin: 11px 31px;
+      animation: stride 0.5s ease-in-out infinite alternate;
+    }
+
+    .leg-b {
+      animation-direction: alternate-reverse;
+    }
+  }
+
+  .pace-run .person {
+    animation: personRun 0.24s ease-in-out infinite alternate;
+
+    .leg {
+      --stride: 42deg;
+      animation-duration: 0.24s;
+    }
+  }
+}
+
+@keyframes crowdLtr {
+  from {
+    transform: translateX(-140px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes crowdRtl {
+  from {
+    transform: translateX(104vw);
+  }
+
+  to {
+    transform: translateX(-140px);
+  }
+}
+
+@keyframes crowdBounce {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+
+  49% {
+    transform: translateX(var(--range, 40vw)) scaleX(1);
+  }
+
+  50% {
+    transform: translateX(var(--range, 40vw)) scaleX(-1);
+  }
+
+  99% {
+    transform: translateX(0) scaleX(-1);
+  }
+
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes stride {
+  from {
+    transform: rotate(calc(var(--stride, 26deg) * -1));
+  }
+
+  to {
+    transform: rotate(var(--stride, 26deg));
+  }
+}
+
+@keyframes personBob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes personRun {
+  from {
+    transform: translateY(0) rotate(4deg);
+  }
+
+  to {
+    transform: translateY(-2.5px) rotate(8deg);
+  }
 }
 
 @keyframes rainCloudDrift {

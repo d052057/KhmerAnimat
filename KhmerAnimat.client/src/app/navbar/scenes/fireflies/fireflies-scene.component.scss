@@ -1,27 +1,28 @@
 // Styles for the "fireflies" theme scene. They are loaded the first time the scene is shown.
 .navbar-weather[data-weather="fireflies"] {
-  // Summer night in the meadow
-  background: linear-gradient(180deg, #08130d 0%, #12281b 60%, #1b3a26 100%);
+  // Darker night so the lights stand out
+  background: linear-gradient(180deg, #040a07 0%, #0a1a12 60%, #12281b 100%);
 
-  // Warm yellow-green fireflies rising
+  // Layer of bigger, brighter sparks rising (yellow-green + aqua)
   .weather-layer::before {
     inset: 0 0 -100px 0;
     background-image:
-      radial-gradient(4px 4px at 45px 38px, rgba(212, 255, 80, 0.95) 20%, rgba(168, 230, 29, 0.35) 55%, transparent 75%),
-      radial-gradient(3.5px 3.5px at 165px 22px, rgba(235, 255, 110, 0.9) 20%, rgba(180, 240, 40, 0.3) 55%, transparent 75%),
-      radial-gradient(4px 4px at 275px 46px, rgba(198, 255, 70, 0.95) 20%, rgba(140, 210, 30, 0.35) 55%, transparent 75%);
+      radial-gradient(6px 6px at 45px 38px, rgba(198, 255, 61, 1) 18%, rgba(168, 230, 29, 0.45) 52%, transparent 76%),
+      radial-gradient(5px 5px at 165px 22px, rgba(77, 255, 210, 1) 18%, rgba(30, 220, 180, 0.4) 52%, transparent 76%),
+      radial-gradient(6px 6px at 275px 46px, rgba(234, 255, 122, 1) 18%, rgba(190, 240, 60, 0.4) 52%, transparent 76%);
     background-size: 320px 100px;
     animation:
       riseFloat 6s linear infinite,
       fireflyColorShiftA 3.2s ease-in-out infinite alternate;
   }
 
-  // Offset amber-gold fireflies pulsing out of phase
+  // Layer of amber + pink + blue sparks, out of phase
   .weather-layer::after {
     inset: 0 0 -100px 0;
     background-image:
-      radial-gradient(4px 4px at 105px 42px, rgba(255, 224, 90, 0.95) 20%, rgba(255, 179, 0, 0.35) 55%, transparent 75%),
-      radial-gradient(3.5px 3.5px at 225px 18px, rgba(255, 240, 120, 0.9) 20%, rgba(245, 190, 30, 0.3) 55%, transparent 75%);
+      radial-gradient(6px 6px at 105px 42px, rgba(255, 213, 79, 1) 18%, rgba(255, 160, 0, 0.45) 52%, transparent 76%),
+      radial-gradient(5px 5px at 225px 18px, rgba(255, 122, 217, 1) 18%, rgba(240, 70, 190, 0.4) 52%, transparent 76%),
+      radial-gradient(5px 5px at 20px 70px, rgba(110, 198, 255, 1) 18%, rgba(60, 150, 240, 0.4) 52%, transparent 76%);
     background-size: 320px 100px;
     animation:
       riseFloat 7.5s linear infinite,
@@ -39,38 +40,76 @@
     box-shadow: 0 0 10px 3px rgba(255, 249, 196, 0.55);
   }
 
-  // Fireflies that really fly around: each drifts through 3 waypoints (--x1..--y3) and blinks
-  .fly {
+  // A firefly is three nested elements so each motion has its own transform:
+  //   .fly-path  = the big trip (across the bar, a swirl, or a rise from the grass)
+  //   .fly-wave  = a gentle up-and-down wave while flying
+  //   .fly       = the glowing light that flashes
+  .fly-path {
     position: absolute;
-    border-radius: 50%;
-    background: radial-gradient(circle, #f4ff9a 25%, rgba(212, 255, 80, 0.55) 55%, transparent 72%);
-    box-shadow: 0 0 8px 2px rgba(212, 255, 80, 0.55);
     z-index: 3;
-    animation:
-      ffWander var(--d, 9s) ease-in-out var(--dl, 0s) infinite,
-      ffBlink var(--b, 2.4s) ease-in-out var(--bl, 0s) infinite alternate;
   }
 
-  // Jar full of fireflies sitting in the grass
+  // Flies left -> right across the whole bar
+  .fly-cross {
+    animation: ffCross 30s linear infinite;
+  }
+
+  // ... or right -> left
+  .fly-cross.fly-rtl {
+    animation-name: ffCrossBack;
+  }
+
+  // Swirls around its spot (S-shaped figure of eight)
+  .fly-loop {
+    animation: ffLoop 10s ease-in-out infinite;
+  }
+
+  // Floats up out of the grass and fades away
+  .fly-rise {
+    animation: ffRise 6s ease-out infinite;
+  }
+
+  .fly-wave {
+    display: block;
+    animation: ffWave 3.5s ease-in-out infinite alternate;
+  }
+
+  // Bright white-hot core, coloured halo, wide soft glow; added on top of the sky
+  .fly {
+    display: block;
+    border-radius: 50%;
+    mix-blend-mode: screen;
+    background: radial-gradient(circle, #fff 0 22%, var(--c, #c6ff3d) 50%, transparent 74%);
+    // fallback glow for browsers without color-mix(); the declaration below replaces it where supported
+    box-shadow: 0 0 14px 4px var(--c, #c6ff3d);
+    box-shadow:
+      0 0 calc(var(--s, 9px) * 1.1) calc(var(--s, 9px) * 0.25) var(--c, #c6ff3d),
+      0 0 calc(var(--s, 9px) * 3) calc(var(--s, 9px) * 0.7) color-mix(in srgb, var(--c, #c6ff3d) 40%, transparent);
+    animation: ffFlash 2.4s ease-in-out infinite;
+  }
+
+  // Jar full of fireflies: its glow slowly cycles through all the colours
   .jar {
     position: absolute;
     left: 31%;
     bottom: 1px;
-    width: 20px;
+    width: 28px;
     height: auto;
     z-index: 3;
   }
 
   .jar-glow {
     position: absolute;
-    left: 28%;
-    bottom: -8px;
-    width: 44px;
-    height: 44px;
+    left: calc(31% - 18px);
+    bottom: -18px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 255, 80, 0.45) 0%, rgba(212, 255, 80, 0) 70%);
+    background: radial-gradient(circle, rgba(212, 255, 80, 0.6) 0%, rgba(212, 255, 80, 0) 70%);
     z-index: 2;
-    animation: jarPulse 2.2s ease-in-out infinite alternate;
+    animation:
+      jarPulse 2.2s ease-in-out infinite alternate,
+      jarHue 9s linear infinite;
   }
 
   .grass {
@@ -96,44 +135,111 @@
   }
 }
 
-@keyframes ffWander {
+@keyframes ffCross {
+  from {
+    transform: translateX(-60px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes ffCrossBack {
+  from {
+    transform: translateX(104vw);
+  }
+
+  to {
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes ffLoop {
   0%,
   100% {
     transform: translate(0, 0);
   }
 
   25% {
-    transform: translate(var(--x1), var(--y1));
+    transform: translate(var(--lx, 24px), calc(var(--ly, 12px) * -1));
   }
 
   50% {
-    transform: translate(var(--x2), var(--y2));
+    transform: translate(0, 0);
   }
 
   75% {
-    transform: translate(var(--x3), var(--y3));
+    transform: translate(calc(var(--lx, 24px) * -1), var(--ly, 12px));
   }
 }
 
-@keyframes ffBlink {
+@keyframes ffRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+
+  12%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--rx, 0px), -46px);
+  }
+}
+
+@keyframes ffWave {
   from {
-    opacity: 0.15;
+    transform: translate(-4px, -12px);
   }
 
   to {
+    transform: translate(4px, 12px);
+  }
+}
+
+// Short bright flash, then dark: the way real fireflies blink
+@keyframes ffFlash {
+  0% {
+    opacity: 0.05;
+    transform: scale(0.6);
+  }
+
+  10% {
     opacity: 1;
+    transform: scale(1.25);
+  }
+
+  22% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+
+  36%,
+  100% {
+    opacity: 0.05;
+    transform: scale(0.6);
   }
 }
 
 @keyframes jarPulse {
   from {
-    opacity: 0.55;
+    opacity: 0.6;
     transform: scale(0.9);
   }
 
   to {
     opacity: 1;
     transform: scale(1.1);
+  }
+}
+
+@keyframes jarHue {
+  to {
+    filter: hue-rotate(360deg);
   }
 }
 
@@ -149,35 +255,35 @@
 
 @keyframes fireflyColorShiftA {
   0% {
-    opacity: 0.25;
-    filter: hue-rotate(0deg) brightness(0.9);
+    opacity: 0.35;
+    filter: hue-rotate(0deg) brightness(1);
   }
 
   50% {
     opacity: 1;
-    filter: hue-rotate(-18deg) brightness(1.35);
+    filter: hue-rotate(-18deg) brightness(1.4);
   }
 
   100% {
-    opacity: 0.35;
-    filter: hue-rotate(12deg) brightness(1.1);
+    opacity: 0.45;
+    filter: hue-rotate(12deg) brightness(1.15);
   }
 }
 
 @keyframes fireflyColorShiftB {
   0% {
-    opacity: 0.95;
-    filter: hue-rotate(0deg) brightness(1.3);
+    opacity: 1;
+    filter: hue-rotate(0deg) brightness(1.4);
   }
 
   50% {
-    opacity: 0.2;
-    filter: hue-rotate(24deg) brightness(0.95);
+    opacity: 0.3;
+    filter: hue-rotate(24deg) brightness(1);
   }
 
   100% {
-    opacity: 0.9;
-    filter: hue-rotate(-14deg) brightness(1.25);
+    opacity: 0.95;
+    filter: hue-rotate(-14deg) brightness(1.3);
   }
 }
 
