@@ -1,0 +1,46 @@
+// Kite Festival: base look + pieces shared by the parts (people, strings, kites)
+.navbar-weather[data-weather="kite-festival"] {
+  // Blue festival sky with a low horizon; sand along the bottom (the street and the sea are drawn on top)
+  background: linear-gradient(180deg,
+      #3f9be6 0%,
+      #7cc4f2 40%,
+      #cfeaf8 71%,
+      #e8d5a3 71.4%,
+      #d9bf86 100%);
+
+  // One small person (colours come from CSS variables set by kite-person)
+  .kp {
+    display: block;
+    height: auto;
+    overflow: visible;
+    transform-origin: 50% 100%;
+
+    .pants {
+      stroke: var(--pants, #263238);
+    }
+
+    .skin {
+      fill: var(--skin, #ffcc80);
+    }
+  }
+}
+
+@keyframes kfStringSway {
+  from {
+    transform: rotate(-7deg);
+  }
+
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes kfKiteTilt {
+  from {
+    rotate: -11deg;
+  }
+
+  to {
+    rotate: 11deg;
+  }
+}

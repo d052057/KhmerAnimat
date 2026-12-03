@@ -1,0 +1,147 @@
+// Walkers and runners (street pedestrians, beach runners, surfboard carriers)
+.navbar-weather[data-weather="kite-festival"] {
+  .runner {
+    position: absolute;
+    z-index: 6;
+    transform-origin: 50% 100%;
+  }
+
+  .runner-ltr {
+    animation: kfRunLtr 30s linear infinite;
+  }
+
+  .runner-rtl {
+    animation: kfRunRtl 30s linear infinite;
+  }
+
+  // Walks out, turns around (mirrored) and walks back
+  .runner-bounce {
+    animation: kfRunBounce 16s ease-in-out infinite;
+  }
+
+  .runner-rtl .runner-inner {
+    transform: scaleX(-1);
+  }
+
+  .runner-inner {
+    position: relative;
+  }
+
+  // The kite follows above the runner on a short string
+  .runner-line {
+    position: absolute;
+    left: calc(var(--s, 15px) * 0.8);
+    bottom: calc(var(--s, 15px) * 1.5);
+    width: 1px;
+    height: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.9));
+    transform-origin: 50% 100%;
+    animation: kfStringSway 0.9s ease-in-out infinite alternate;
+  }
+
+  .runner-kite {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: auto;
+    max-width: none;
+    transform: translate(-50%, -45%);
+    transform-origin: 50% 45%;
+    animation: kfKiteTilt 0.8s ease-in-out infinite alternate;
+  }
+
+  .runner .kp {
+    animation: kfPersonBob 0.5s ease-in-out infinite alternate;
+
+    .leg {
+      transform-box: view-box;
+      transform-origin: 8px 18px;
+      animation: kfStride 0.5s ease-in-out infinite alternate;
+    }
+
+    .leg-b {
+      animation-direction: alternate-reverse;
+    }
+  }
+
+  .pace-run .kp {
+    animation: kfPersonRun 0.24s ease-in-out infinite alternate;
+
+    .leg {
+      --stride: 40deg;
+      animation-duration: 0.24s;
+    }
+  }
+}
+
+@keyframes kfRunLtr {
+  from {
+    transform: translateX(-150px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes kfRunRtl {
+  from {
+    transform: translateX(104vw);
+  }
+
+  to {
+    transform: translateX(-150px);
+  }
+}
+
+@keyframes kfRunBounce {
+  0% {
+    transform: translateX(0) scaleX(1);
+  }
+
+  49% {
+    transform: translateX(var(--range, 40vw)) scaleX(1);
+  }
+
+  50% {
+    transform: translateX(var(--range, 40vw)) scaleX(-1);
+  }
+
+  99% {
+    transform: translateX(0) scaleX(-1);
+  }
+
+  100% {
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes kfStride {
+  from {
+    transform: rotate(calc(var(--stride, 24deg) * -1));
+  }
+
+  to {
+    transform: rotate(var(--stride, 24deg));
+  }
+}
+
+@keyframes kfPersonBob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes kfPersonRun {
+  from {
+    transform: translateY(0) rotate(4deg);
+  }
+
+  to {
+    transform: translateY(-2px) rotate(8deg);
+  }
+}

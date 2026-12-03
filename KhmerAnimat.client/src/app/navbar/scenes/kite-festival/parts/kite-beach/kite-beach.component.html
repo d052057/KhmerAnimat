@@ -1,0 +1,30 @@
+<!-- Teardrop banner flags on tall poles -->
+@for (b of banners; track $index) {
+<img class="kf-banner" [src]="'svg/kite-festival/' + b.file + '.svg'" [style.left.%]="b.left" [style.width.px]="b.w"
+  [style.bottom.px]="b.bottom" alt="" />
+}
+
+<!-- Inflatables, wooden ramps, canopies, umbrellas, cones and surfboards stuck in the sand -->
+@for (p of props; track $index) {
+<img class="kf-prop" [src]="'svg/kite-festival/' + p.file + '.svg'" [style.left.%]="p.left" [style.width.px]="p.w"
+  [style.bottom.px]="p.bottom" alt="" />
+}
+
+<!-- Caution tape between the cones -->
+@for (t of tapes; track $index) {
+<span class="kf-tape" [style.left.%]="t.left" [style.width.%]="t.w"></span>
+}
+
+<!-- Kite flyers: person + string + kite -->
+@for (f of flyers; track $index) {
+<div class="flyer-line" [style.left.%]="f.left" [style.bottom.px]="f.pb + 23" [style.height.px]="f.alt"
+  [style.animation-duration.s]="f.dur" [style.animation-delay.s]="f.delay">
+  <img class="flyer-kite" [src]="'svg/kite-festival/' + f.kite + '.svg'" [style.width.px]="f.w" alt="" />
+</div>
+<div class="flyer" [style.left]="'calc(' + f.left + '% - 12px)'" [style.bottom.px]="f.pb">
+  <app-kite-person [size]="15" [shirt]="f.shirt" [pants]="f.pants" [skin]="f.skin" />
+</div>
+}
+
+<!-- Runners pulling kites and surfers carrying their boards to the water -->
+<app-kite-movers [items]="movers" />

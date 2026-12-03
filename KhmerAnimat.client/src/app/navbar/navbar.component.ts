@@ -20,6 +20,7 @@ import { FallSummerSwipeSceneComponent } from './scenes/fall-summer-swipe/fall-s
 import { ChristmasSceneComponent } from './scenes/christmas/christmas-scene.component';
 import { ThanksgivingSceneComponent } from './scenes/thanksgiving/thanksgiving-scene.component';
 import { WaterFestivalSceneComponent } from './scenes/water-festival/water-festival-scene.component';
+import { KiteFestivalSceneComponent } from './scenes/kite-festival/kite-festival-scene.component';
 import { OlympicSceneComponent } from './scenes/olympic/olympic-scene.component';
 
 @Component({
@@ -45,6 +46,7 @@ import { OlympicSceneComponent } from './scenes/olympic/olympic-scene.component'
     ChristmasSceneComponent,
     ThanksgivingSceneComponent,
     WaterFestivalSceneComponent,
+    KiteFestivalSceneComponent,
     OlympicSceneComponent,
   ],
   templateUrl: './navbar.component.html',

@@ -26,5 +26,6 @@ export const NAVBAR_THEMES: readonly NavbarTheme[] = [
   { id: 'christmas', label: 'Christmas' },
   { id: 'thanksgiving', label: 'Thanksgiving' },
   { id: 'water-festival', label: 'Water Festival (KH)' },
+  { id: 'kite-festival', label: 'Kite Festival (Long Beach, WA)' },
   { id: 'olympic', label: 'Olympic' },
 ];

@@ -1,0 +1,24 @@
+<span class="kf-sea"></span>
+<img class="kf-ship" src="svg/kite-festival/ship.svg" alt="" />
+
+<div class="kf-wave-track kf-wave-back">
+  <div class="kf-wave-slide">
+    <img src="svg/kite-festival/wave-back.svg" alt="" />
+    <img src="svg/kite-festival/wave-back.svg" alt="" />
+  </div>
+</div>
+
+<!-- Surfers out on the waves -->
+@for (s of surfers; track $index) {
+<div class="kf-surfer" [style.left.%]="s.left" [style.bottom.px]="s.bottom" [style.animation-duration.s]="s.dur"
+  [style.animation-delay.s]="s.delay">
+  <img [src]="'svg/kite-festival/' + s.file + '.svg'" [style.width.px]="s.w" alt="" />
+</div>
+}
+
+<div class="kf-wave-track kf-wave-front">
+  <div class="kf-wave-slide">
+    <img src="svg/kite-festival/wave-front.svg" alt="" />
+    <img src="svg/kite-festival/wave-front.svg" alt="" />
+  </div>
+</div>

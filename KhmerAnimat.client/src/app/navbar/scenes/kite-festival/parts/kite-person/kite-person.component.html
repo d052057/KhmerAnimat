@@ -1,0 +1,23 @@
+<svg class="kp" viewBox="0 0 16 28" [style.width.px]="size()" [style.color]="shirt()" [style.--pants]="pants()"
+  [style.--skin]="skin()">
+  <g class="leg leg-a">
+    <path class="pants" d="M7 18V26" stroke-width="2.6" stroke-linecap="round" />
+    <ellipse cx="8.2" cy="27" rx="2.2" ry="1" fill="#263238" />
+  </g>
+  <g class="leg leg-b">
+    <path class="pants" d="M9 18V26" stroke-width="2.6" stroke-linecap="round" opacity="0.85" />
+    <ellipse cx="10.2" cy="27" rx="2.2" ry="1" fill="#37474f" />
+  </g>
+  <rect x="5" y="9" width="6.4" height="9.5" rx="2.4" fill="currentColor" />
+  <path d="M5.4 11L3 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M10.4 11L13 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+  <circle class="skin" cx="13" cy="3" r="1.1" />
+  <circle class="skin" cx="8" cy="6" r="3" />
+  <path d="M5 5.2A3 3 0 0 1 11 5.2Z" fill="currentColor" />
+  @if (board(); as b) {
+  <g transform="rotate(10 12.5 15)">
+    <path d="M12.5 3C15.4 9 15.4 22 12.5 28C9.6 22 9.6 9 12.5 3Z" [attr.fill]="b" stroke="#263238" stroke-width="0.6" />
+    <path d="M12.5 5V26" stroke="#fff" stroke-width="0.8" opacity="0.85" />
+  </g>
+  }
+</svg>

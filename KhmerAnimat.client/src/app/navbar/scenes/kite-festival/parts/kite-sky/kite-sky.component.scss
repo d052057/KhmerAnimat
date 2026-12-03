@@ -1,0 +1,240 @@
+.navbar-weather[data-weather="kite-festival"] {
+  // Three tiled layers = hundreds of tiny kites in every colour
+  .kites-far {
+    position: absolute;
+    left: calc(25% - 24px);
+    width: calc(50% + 48px);
+    background-repeat: repeat-x;
+    pointer-events: none;
+  }
+
+  .kites-far-1 {
+    top: 0;
+    height: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='26' viewBox='0 0 300 26'%3E%3Cpath d='M39.9 8.9 q5.2 -3 8.7 0 t8.7 0' fill='none' stroke='%23fdd835' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='39.9' cy='8.9' r='1.7' fill='%23fb8c00'/%3E%3Cpolygon points='47.6,0.8 52.0,7.8 47.6,16.9 43.3,7.8' fill='%23fdd835'/%3E%3Cpolygon points='47.6,0.8 52.0,7.8 47.6,7.8' fill='%23fdd835'/%3E%3Cpath d='M47.6 16.9 q2 3 0 5 t0 5' fill='none' stroke='%23fdd835' stroke-width='.9'/%3E%3Cpolygon points='135.2,1.8 139.1,8.2 135.2,16.5 131.2,8.2' fill='%23ff80ab'/%3E%3Cpolygon points='135.2,1.8 139.1,8.2 135.2,8.2' fill='%231e88e5'/%3E%3Cpath d='M135.2 16.5 q2 3 0 5 t0 5' fill='none' stroke='%23ff80ab' stroke-width='.9'/%3E%3Cpolygon points='260.1,0.7 264.6,7.9 260.1,17.2 255.6,7.9' fill='%238e24aa'/%3E%3Cpolygon points='260.1,0.7 264.6,7.9 260.1,7.9' fill='%2300e676'/%3E%3Cpath d='M260.1 17.2 q2 3 0 5 t0 5' fill='none' stroke='%238e24aa' stroke-width='.9'/%3E%3Cpolygon points='78.0,1.9 84.3,11.8 78.0,9.8' fill='%2300b0ff'/%3E%3Cpolygon points='78.0,1.9 71.8,11.8 78.0,9.8' fill='%23ff80ab'/%3E%3Cpath d='M78.0 10.5 q-2 4 0 7 t0 8' fill='none' stroke='%23ff80ab' stroke-width='.9'/%3E%3Cpolygon points='22.6,2.4 25.6,7.2 22.6,13.3 19.7,7.2' fill='%23fb8c00'/%3E%3Cpolygon points='22.6,2.4 25.6,7.2 22.6,7.2' fill='%238e24aa'/%3E%3Cpath d='M22.6 13.3 q2 3 0 5 t0 5' fill='none' stroke='%23fb8c00' stroke-width='.9'/%3E%3Cpolygon points='114.9,0.9 121.8,11.8 114.9,9.6' fill='%23ffab40'/%3E%3Cpolygon points='114.9,0.9 108.0,11.8 114.9,9.6' fill='%23c6ff00'/%3E%3Cpath d='M114.9 10.4 q-2 4 0 7 t0 8' fill='none' stroke='%23c6ff00' stroke-width='.9'/%3E%3Cpolygon points='234.2,5.4 239.2,13.3 234.2,11.7' fill='%238e24aa'/%3E%3Cpolygon points='234.2,5.4 229.2,13.3 234.2,11.7' fill='%2300e676'/%3E%3Cpath d='M234.2 12.3 q-2 4 0 7 t0 8' fill='none' stroke='%2300e676' stroke-width='.9'/%3E%3Cpolygon points='19.8,3.0 23.0,8.3 19.8,15.1 16.5,8.3' fill='%2300e676'/%3E%3Cpolygon points='19.8,3.0 23.0,8.3 19.8,8.3' fill='%23ff80ab'/%3E%3Cpath d='M19.8 15.1 q2 3 0 5 t0 5' fill='none' stroke='%2300e676' stroke-width='.9'/%3E%3Cpath d='M245.5 8.4 q5.3 -3 8.8 0 t8.8 0' fill='none' stroke='%2343a047' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='245.5' cy='8.4' r='1.7' fill='%23ff7043'/%3E%3Cpolygon points='246.1,0.1 250.9,7.9 246.1,18.0 241.3,7.9' fill='%23ec407a'/%3E%3Cpolygon points='246.1,0.1 250.9,7.9 246.1,7.9' fill='%238e24aa'/%3E%3Cpath d='M246.1 18.0 q2 3 0 5 t0 5' fill='none' stroke='%23ec407a' stroke-width='.9'/%3E%3Cpath d='M114.4 7.1 q5.5 -3 9.2 0 t9.2 0' fill='none' stroke='%23ff1744' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='114.4' cy='7.1' r='1.7' fill='%23ff7043'/%3E%3Cpolygon points='63.9,-0.7 71.5,11.3 63.9,8.9' fill='%2300e676'/%3E%3Cpolygon points='63.9,-0.7 56.3,11.3 63.9,8.9' fill='%23c6ff00'/%3E%3Cpath d='M63.9 9.7 q-2 4 0 7 t0 8' fill='none' stroke='%23c6ff00' stroke-width='.9'/%3E%3Cpolygon points='210.8,3.2 213.7,7.9 210.8,13.9 207.9,7.9' fill='%2343a047'/%3E%3Cpolygon points='210.8,3.2 213.7,7.9 210.8,7.9' fill='%238e24aa'/%3E%3Cpath d='M210.8 13.9 q2 3 0 5 t0 5' fill='none' stroke='%2343a047' stroke-width='.9'/%3E%3Cpolygon points='289.2,2.0 294.0,9.6 289.2,8.1' fill='%23fdd835'/%3E%3Cpolygon points='289.2,2.0 284.4,9.6 289.2,8.1' fill='%23d500f9'/%3E%3Cpath d='M289.2 8.6 q-2 4 0 7 t0 8' fill='none' stroke='%23d500f9' stroke-width='.9'/%3E%3Cpolygon points='252.3,3.3 256.2,9.6 252.3,17.8 248.4,9.6' fill='%23d500f9'/%3E%3Cpolygon points='252.3,3.3 256.2,9.6 252.3,9.6' fill='%23ff80ab'/%3E%3Cpath d='M252.3 17.8 q2 3 0 5 t0 5' fill='none' stroke='%23d500f9' stroke-width='.9'/%3E%3Cpolygon points='47.2,6.4 50.2,11.2 47.2,17.6 44.1,11.2' fill='%23d500f9'/%3E%3Cpolygon points='47.2,6.4 50.2,11.2 47.2,11.2' fill='%23e53935'/%3E%3Cpath d='M47.2 17.6 q2 3 0 5 t0 5' fill='none' stroke='%23d500f9' stroke-width='.9'/%3E%3Cpolygon points='287.7,0.7 292.2,7.9 287.7,17.2 283.3,7.9' fill='%23e53935'/%3E%3Cpolygon points='287.7,0.7 292.2,7.9 287.7,7.9' fill='%2343a047'/%3E%3Cpath d='M287.7 17.2 q2 3 0 5 t0 5' fill='none' stroke='%23e53935' stroke-width='.9'/%3E%3Cpath d='M58.0 6.7 q3.7 -3 6.2 0 t6.2 0' fill='none' stroke='%2343a047' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='58.0' cy='6.7' r='1.7' fill='%23ff80ab'/%3E%3Cpolygon points='66.6,1.2 73.0,11.2 66.6,9.2' fill='%23ff7043'/%3E%3Cpolygon points='66.6,1.2 60.3,11.2 66.6,9.2' fill='%23ec407a'/%3E%3Cpath d='M66.6 9.8 q-2 4 0 7 t0 8' fill='none' stroke='%23ec407a' stroke-width='.9'/%3E%3Cpolygon points='153.8,2.3 157.8,8.7 153.8,17.1 149.8,8.7' fill='%23ffab40'/%3E%3Cpolygon points='153.8,2.3 157.8,8.7 153.8,8.7' fill='%23ff1744'/%3E%3Cpath d='M153.8 17.1 q2 3 0 5 t0 5' fill='none' stroke='%23ffab40' stroke-width='.9'/%3E%3Cpolygon points='182.5,3.0 185.7,8.1 182.5,14.9 179.3,8.1' fill='%23c6ff00'/%3E%3Cpolygon points='182.5,3.0 185.7,8.1 182.5,8.1' fill='%2300e676'/%3E%3Cpath d='M182.5 14.9 q2 3 0 5 t0 5' fill='none' stroke='%23c6ff00' stroke-width='.9'/%3E%3C/svg%3E");
+    background-size: 300px 26px;
+    animation: kfFarSway 5.5s ease-in-out infinite alternate;
+  }
+
+  .kites-far-2 {
+    top: 3px;
+    height: 26px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='26' viewBox='0 0 260 26'%3E%3Cpolygon points='113.0,4.9 117.3,11.7 113.0,10.4' fill='%2300e676'/%3E%3Cpolygon points='113.0,4.9 108.6,11.7 113.0,10.4' fill='%23ffffff'/%3E%3Cpath d='M113.0 10.8 q-2 4 0 7 t0 8' fill='none' stroke='%23ffffff' stroke-width='.9'/%3E%3Cpolygon points='18.0,4.4 20.9,9.1 18.0,15.2 15.1,9.1' fill='%23e53935'/%3E%3Cpolygon points='18.0,4.4 20.9,9.1 18.0,9.1' fill='%2343a047'/%3E%3Cpath d='M18.0 15.2 q2 3 0 5 t0 5' fill='none' stroke='%23e53935' stroke-width='.9'/%3E%3Cpolygon points='201.3,2.8 207.2,12.2 201.3,10.3' fill='%23e53935'/%3E%3Cpolygon points='201.3,2.8 195.4,12.2 201.3,10.3' fill='%2300e676'/%3E%3Cpath d='M201.3 10.9 q-2 4 0 7 t0 8' fill='none' stroke='%2300e676' stroke-width='.9'/%3E%3Cpolygon points='135.7,4.5 139.7,10.9 135.7,9.6' fill='%2326c6da'/%3E%3Cpolygon points='135.7,4.5 131.6,10.9 135.7,9.6' fill='%23fdd835'/%3E%3Cpath d='M135.7 10.0 q-2 4 0 7 t0 8' fill='none' stroke='%23fdd835' stroke-width='.9'/%3E%3Cpolygon points='94.2,2.6 97.7,8.3 94.2,15.5 90.8,8.3' fill='%23ff80ab'/%3E%3Cpolygon points='94.2,2.6 97.7,8.3 94.2,8.3' fill='%238e24aa'/%3E%3Cpath d='M94.2 15.5 q2 3 0 5 t0 5' fill='none' stroke='%23ff80ab' stroke-width='.9'/%3E%3Cpolygon points='231.2,1.1 234.9,7.1 231.2,14.8 227.6,7.1' fill='%2300e676'/%3E%3Cpolygon points='231.2,1.1 234.9,7.1 231.2,7.1' fill='%2343a047'/%3E%3Cpath d='M231.2 14.8 q2 3 0 5 t0 5' fill='none' stroke='%2300e676' stroke-width='.9'/%3E%3Cpolygon points='139.8,3.1 142.7,7.7 139.8,13.8 136.9,7.7' fill='%2326c6da'/%3E%3Cpolygon points='139.8,3.1 142.7,7.7 139.8,7.7' fill='%2300e676'/%3E%3Cpath d='M139.8 13.8 q2 3 0 5 t0 5' fill='none' stroke='%2326c6da' stroke-width='.9'/%3E%3Cpath d='M196.6 9.4 q5.1 -3 8.5 0 t8.5 0' fill='none' stroke='%23ff7043' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='196.6' cy='9.4' r='1.7' fill='%2326c6da'/%3E%3Cpolygon points='146.0,5.1 148.8,9.7 146.0,15.7 143.1,9.7' fill='%23ff80ab'/%3E%3Cpolygon points='146.0,5.1 148.8,9.7 146.0,9.7' fill='%23ff1744'/%3E%3Cpath d='M146.0 15.7 q2 3 0 5 t0 5' fill='none' stroke='%23ff80ab' stroke-width='.9'/%3E%3Cpolygon points='203.1,3.8 208.5,12.3 203.1,10.6' fill='%238e24aa'/%3E%3Cpolygon points='203.1,3.8 197.7,12.3 203.1,10.6' fill='%23ff1744'/%3E%3Cpath d='M203.1 11.2 q-2 4 0 7 t0 8' fill='none' stroke='%23ff1744' stroke-width='.9'/%3E%3Cpath d='M248.4 8.6 q4.2 -3 7.0 0 t7.0 0' fill='none' stroke='%23c6ff00' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='248.4' cy='8.6' r='1.7' fill='%23e53935'/%3E%3Cpolygon points='28.2,2.0 33.8,10.8 28.2,9.1' fill='%2318ffff'/%3E%3Cpolygon points='28.2,2.0 22.6,10.8 28.2,9.1' fill='%2369f0ae'/%3E%3Cpath d='M28.2 9.7 q-2 4 0 7 t0 8' fill='none' stroke='%2369f0ae' stroke-width='.9'/%3E%3Cpath d='M97.2 9.8 q4.3 -3 7.2 0 t7.2 0' fill='none' stroke='%2318ffff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='97.2' cy='9.8' r='1.7' fill='%23ffffff'/%3E%3Cpolygon points='229.9,3.3 235.8,12.7 229.9,10.8' fill='%2300e676'/%3E%3Cpolygon points='229.9,3.3 224.0,12.7 229.9,10.8' fill='%23e53935'/%3E%3Cpath d='M229.9 11.4 q-2 4 0 7 t0 8' fill='none' stroke='%23e53935' stroke-width='.9'/%3E%3Cpolygon points='113.3,10.7 117.3,17.0 113.3,15.8' fill='%23ec407a'/%3E%3Cpolygon points='113.3,10.7 109.3,17.0 113.3,15.8' fill='%23ec407a'/%3E%3Cpath d='M113.3 16.2 q-2 4 0 7 t0 8' fill='none' stroke='%23ec407a' stroke-width='.9'/%3E%3Cpolygon points='32.0,8.3 36.0,14.6 32.0,13.3' fill='%23ff80ab'/%3E%3Cpolygon points='32.0,8.3 28.1,14.6 32.0,13.3' fill='%237c4dff'/%3E%3Cpath d='M32.0 13.7 q-2 4 0 7 t0 8' fill='none' stroke='%237c4dff' stroke-width='.9'/%3E%3Cpolygon points='116.3,8.1 118.7,12.0 116.3,17.1 113.9,12.0' fill='%2300b0ff'/%3E%3Cpolygon points='116.3,8.1 118.7,12.0 116.3,12.0' fill='%231e88e5'/%3E%3Cpath d='M116.3 17.1 q2 3 0 5 t0 5' fill='none' stroke='%2300b0ff' stroke-width='.9'/%3E%3Cpath d='M42.3 12.3 q4.8 -3 8.0 0 t8.0 0' fill='none' stroke='%23d500f9' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='42.3' cy='12.3' r='1.7' fill='%238e24aa'/%3E%3Cpath d='M145.5 6.1 q5.1 -3 8.5 0 t8.5 0' fill='none' stroke='%231e88e5' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='145.5' cy='6.1' r='1.7' fill='%23ec407a'/%3E%3Cpolygon points='219.6,8.6 222.4,13.1 219.6,19.0 216.8,13.1' fill='%2326c6da'/%3E%3Cpolygon points='219.6,8.6 222.4,13.1 219.6,13.1' fill='%23fdd835'/%3E%3Cpath d='M219.6 19.0 q2 3 0 5 t0 5' fill='none' stroke='%2326c6da' stroke-width='.9'/%3E%3C/svg%3E");
+    background-size: 260px 26px;
+    background-position: 110px 0;
+    opacity: 0.9;
+    animation: kfFarSway 7s ease-in-out -2s infinite alternate-reverse;
+  }
+
+  .kites-far-3 {
+    top: 6px;
+    height: 22px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='22' viewBox='0 0 220 22'%3E%3Cpath d='M198.3 13.2 q3.4 -3 5.7 0 t5.7 0' fill='none' stroke='%23e53935' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='198.3' cy='13.2' r='1.7' fill='%23fb8c00'/%3E%3Cpath d='M10.2 10.2 q3.1 -3 5.2 0 t5.2 0' fill='none' stroke='%23ff1744' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10.2' cy='10.2' r='1.7' fill='%23d500f9'/%3E%3Cpath d='M156.6 7.2 q2.3 -3 3.9 0 t3.9 0' fill='none' stroke='%23ec407a' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='156.6' cy='7.2' r='1.7' fill='%23ffab40'/%3E%3Cpolygon points='180.6,3.0 184.5,9.0 180.6,7.8' fill='%23fdd835'/%3E%3Cpolygon points='180.6,3.0 176.8,9.0 180.6,7.8' fill='%238e24aa'/%3E%3Cpath d='M180.6 8.2 q-2 4 0 7 t0 8' fill='none' stroke='%238e24aa' stroke-width='.9'/%3E%3Cpath d='M205.0 6.7 q3.5 -3 5.8 0 t5.8 0' fill='none' stroke='%231e88e5' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='205.0' cy='6.7' r='1.7' fill='%23ff80ab'/%3E%3Cpath d='M185.2 8.8 q3.0 -3 5.0 0 t5.0 0' fill='none' stroke='%23ff1744' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='185.2' cy='8.8' r='1.7' fill='%23e53935'/%3E%3Cpolygon points='54.2,4.7 57.8,10.5 54.2,9.3' fill='%23ff1744'/%3E%3Cpolygon points='54.2,4.7 50.5,10.5 54.2,9.3' fill='%23ff7043'/%3E%3Cpath d='M54.2 9.7 q-2 4 0 7 t0 8' fill='none' stroke='%23ff7043' stroke-width='.9'/%3E%3Cpolygon points='164.3,10.5 167.1,15.0 164.3,14.1' fill='%2318ffff'/%3E%3Cpolygon points='164.3,10.5 161.4,15.0 164.3,14.1' fill='%23ff1744'/%3E%3Cpath d='M164.3 14.4 q-2 4 0 7 t0 8' fill='none' stroke='%23ff1744' stroke-width='.9'/%3E%3Cpolygon points='146.8,7.3 149.1,11.1 146.8,16.0 144.5,11.1' fill='%23ffffff'/%3E%3Cpolygon points='146.8,7.3 149.1,11.1 146.8,11.1' fill='%237c4dff'/%3E%3Cpath d='M146.8 16.0 q2 3 0 5 t0 5' fill='none' stroke='%23ffffff' stroke-width='.9'/%3E%3Cpolygon points='120.6,3.5 123.5,8.0 120.6,7.1' fill='%23d500f9'/%3E%3Cpolygon points='120.6,3.5 117.8,8.0 120.6,7.1' fill='%2326c6da'/%3E%3Cpath d='M120.6 7.4 q-2 4 0 7 t0 8' fill='none' stroke='%2326c6da' stroke-width='.9'/%3E%3Cpolygon points='135.7,5.2 137.9,8.8 135.7,13.5 133.5,8.8' fill='%23ffab40'/%3E%3Cpolygon points='135.7,5.2 137.9,8.8 135.7,8.8' fill='%23fdd835'/%3E%3Cpath d='M135.7 13.5 q2 3 0 5 t0 5' fill='none' stroke='%23ffab40' stroke-width='.9'/%3E%3Cpolygon points='193.3,5.0 195.0,7.7 193.3,11.3 191.6,7.7' fill='%23ff1744'/%3E%3Cpolygon points='193.3,5.0 195.0,7.7 193.3,7.7' fill='%2343a047'/%3E%3Cpath d='M193.3 11.3 q2 3 0 5 t0 5' fill='none' stroke='%23ff1744' stroke-width='.9'/%3E%3Cpath d='M183.9 6.6 q3.0 -3 5.0 0 t5.0 0' fill='none' stroke='%2300b0ff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='183.9' cy='6.6' r='1.7' fill='%23fdd835'/%3E%3Cpolygon points='73.9,9.3 77.1,14.3 73.9,13.3' fill='%2300e676'/%3E%3Cpolygon points='73.9,9.3 70.8,14.3 73.9,13.3' fill='%237c4dff'/%3E%3Cpath d='M73.9 13.6 q-2 4 0 7 t0 8' fill='none' stroke='%237c4dff' stroke-width='.9'/%3E%3Cpolygon points='67.2,4.1 69.0,7.0 67.2,10.8 65.4,7.0' fill='%231e88e5'/%3E%3Cpolygon points='67.2,4.1 69.0,7.0 67.2,7.0' fill='%23d500f9'/%3E%3Cpath d='M67.2 10.8 q2 3 0 5 t0 5' fill='none' stroke='%231e88e5' stroke-width='.9'/%3E%3Cpolygon points='55.2,3.8 59.5,10.6 55.2,9.3' fill='%2343a047'/%3E%3Cpolygon points='55.2,3.8 50.9,10.6 55.2,9.3' fill='%2300e676'/%3E%3Cpath d='M55.2 9.7 q-2 4 0 7 t0 8' fill='none' stroke='%2300e676' stroke-width='.9'/%3E%3Cpolygon points='9.7,1.5 12.6,6.2 9.7,12.2 6.9,6.2' fill='%237c4dff'/%3E%3Cpolygon points='9.7,1.5 12.6,6.2 9.7,6.2' fill='%23fdd835'/%3E%3Cpath d='M9.7 12.2 q2 3 0 5 t0 5' fill='none' stroke='%237c4dff' stroke-width='.9'/%3E%3Cpolygon points='76.3,5.5 80.1,11.5 76.3,10.3' fill='%2300b0ff'/%3E%3Cpolygon points='76.3,5.5 72.5,11.5 76.3,10.3' fill='%2300e676'/%3E%3Cpath d='M76.3 10.7 q-2 4 0 7 t0 8' fill='none' stroke='%2300e676' stroke-width='.9'/%3E%3Cpolygon points='152.2,5.9 154.8,10.1 152.2,15.6 149.6,10.1' fill='%2326c6da'/%3E%3Cpolygon points='152.2,5.9 154.8,10.1 152.2,10.1' fill='%23e53935'/%3E%3Cpath d='M152.2 15.6 q2 3 0 5 t0 5' fill='none' stroke='%2326c6da' stroke-width='.9'/%3E%3Cpolygon points='35.5,7.8 37.2,10.6 35.5,14.2 33.7,10.6' fill='%23ec407a'/%3E%3Cpolygon points='35.5,7.8 37.2,10.6 35.5,10.6' fill='%2326c6da'/%3E%3Cpath d='M35.5 14.2 q2 3 0 5 t0 5' fill='none' stroke='%23ec407a' stroke-width='.9'/%3E%3C/svg%3E");
+    background-size: 220px 22px;
+    background-position: 60px 0;
+    opacity: 0.75;
+    animation: kfFarSway 8.5s ease-in-out -4s infinite alternate;
+  }
+
+  .kf-cloud {
+    position: absolute;
+    left: 25%;
+    height: auto;
+    opacity: 0.8;
+    animation: kfCloud 120s linear infinite;
+  }
+
+  // Bigger kites drifting across the sky (they sway and their tails wave)
+  .sky-kite {
+    position: absolute;
+    left: 25%;
+  }
+
+  .sky-ltr {
+    animation: kfSkyLtr 80s linear infinite;
+  }
+
+  .sky-rtl {
+    animation: kfSkyRtl 80s linear infinite;
+  }
+
+  .sky-kite img {
+    display: block;
+    height: auto;
+    max-width: none;
+    transform-origin: 50% 30%;
+    filter: drop-shadow(0 1px 1.5px rgba(0, 40, 90, 0.25));
+    animation: kfKiteTilt 2.6s ease-in-out infinite alternate;
+  }
+
+  .sky-kite img.sleeve {
+    transform-origin: 10% 50%;
+    animation: kfSleeveWave 1.6s ease-in-out infinite alternate;
+  }
+
+  .dragon-wrap {
+    position: absolute;
+    left: 25%;
+    top: 3px;
+    width: 150px;
+    animation: kfDragon 52s linear infinite;
+    animation-delay: -16s;
+  }
+
+  .dragon {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 100% 50%;
+    animation: kfDragonWave 2.2s ease-in-out infinite alternate;
+  }
+
+  .kf-gull {
+    position: absolute;
+    left: 25%;
+    animation: kfGullFly 22s linear infinite;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      animation: kfGullBob 2s ease-in-out infinite alternate;
+    }
+
+    .wing-l,
+    .wing-r {
+      transform-box: fill-box;
+    }
+
+    .wing-l {
+      transform-origin: 100% 100%;
+      animation: kfFlapL 0.5s ease-in-out infinite alternate;
+    }
+
+    .wing-r {
+      transform-origin: 0% 100%;
+      animation: kfFlapR 0.5s ease-in-out infinite alternate;
+    }
+  }
+}
+
+@keyframes kfFarSway {
+  from {
+    transform: translate(-9px, -1px);
+  }
+
+  to {
+    transform: translate(9px, 2px);
+  }
+}
+
+@keyframes kfCloud {
+  from {
+    transform: translateX(-100px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes kfSkyLtr {
+  from {
+    transform: translateX(-130px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes kfSkyRtl {
+  from {
+    transform: translateX(104vw);
+  }
+
+  to {
+    transform: translateX(-130px);
+  }
+}
+
+@keyframes kfSleeveWave {
+  from {
+    transform: skewY(-6deg) rotate(-2deg);
+  }
+
+  to {
+    transform: skewY(6deg) rotate(2deg);
+  }
+}
+
+@keyframes kfDragon {
+  from {
+    transform: translateX(-170px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes kfDragonWave {
+  from {
+    transform: skewY(-5deg) translateY(-2px);
+  }
+
+  to {
+    transform: skewY(5deg) translateY(3px);
+  }
+}
+
+@keyframes kfGullFly {
+  from {
+    transform: translateX(-50px);
+  }
+
+  to {
+    transform: translateX(104vw);
+  }
+}
+
+@keyframes kfGullBob {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes kfFlapL {
+  from {
+    transform: rotate(-30deg);
+  }
+
+  to {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes kfFlapR {
+  from {
+    transform: rotate(30deg);
+  }
+
+  to {
+    transform: rotate(-22deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-weather[data-weather="kite-festival"] {
+    .weather-layer::before,
+    .weather-layer::after,
+    .weather-layer * {
+      animation-play-state: paused !important;
+    }
+  }
+}

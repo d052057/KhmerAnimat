@@ -1,0 +1,14 @@
+@for (r of items(); track $index) {
+<div class="runner" [class]="'runner-' + r.move + ' pace-' + r.pace" [style.left.%]="r.left ?? 25"
+  [style.bottom.px]="r.bottom" [style.--range]="(r.range ?? 40) + 'vw'" [style.--s]="r.size + 'px'"
+  [style.animation-duration.s]="r.dur" [style.animation-delay.s]="r.delay">
+  <div class="runner-inner">
+    @if (r.kite) {
+    <div class="runner-line">
+      <img class="runner-kite" [src]="'svg/kite-festival/' + r.kite + '.svg'" [style.width.px]="r.kiteW ?? 18" alt="" />
+    </div>
+    }
+    <app-kite-person [size]="r.size" [shirt]="r.shirt" [pants]="r.pants" [skin]="r.skin" [board]="r.board ?? null" />
+  </div>
+</div>
+}

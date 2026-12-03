@@ -1,0 +1,34 @@
+<!-- Hundreds of tiny far-away kites in 20 colours: three tiled layers -->
+<span class="kites-far kites-far-1"></span>
+<span class="kites-far kites-far-2"></span>
+<span class="kites-far kites-far-3"></span>
+
+@for (c of clouds; track $index) {
+<img class="kf-cloud" src="svg/kite-festival/cloud.svg" [style.top.px]="c.top" [style.width.px]="c.w"
+  [style.animation-duration.s]="c.dur" [style.animation-delay.s]="c.delay" alt="" />
+}
+
+<!-- Bigger kites drifting across the whole sky -->
+@for (k of skyKites; track $index) {
+<div class="sky-kite" [class]="'sky-' + k.dir" [style.top.px]="k.top" [style.animation-duration.s]="k.dur"
+  [style.animation-delay.s]="k.delay">
+  <img [class.sleeve]="k.file.startsWith('sleeve')" [src]="'svg/kite-festival/' + k.file + '.svg'" [style.width.px]="k.w"
+    alt="" />
+</div>
+}
+
+<div class="dragon-wrap">
+  <img class="dragon" src="svg/kite-festival/dragon.svg" alt="" />
+</div>
+
+@for (g of gulls; track $index) {
+<div class="kf-gull" [style.top.px]="g.top" [style.width.px]="g.size" [style.animation-duration.s]="g.dur"
+  [style.animation-delay.s]="g.delay">
+  <svg viewBox="0 0 30 14">
+    <path class="wing-l" d="M15 8 C10 1 5 1 0 5 C6 4.5 10 7 15 10 Z" fill="#fff" stroke="#b0bec5" stroke-width="0.5" />
+    <path class="wing-r" d="M15 8 C20 1 25 1 30 5 C24 4.5 20 7 15 10 Z" fill="#fff" stroke="#b0bec5" stroke-width="0.5" />
+    <ellipse cx="15" cy="9" rx="2.6" ry="2" fill="#eceff1" />
+    <path d="M17 8.6 L20 9.3 L17 10 Z" fill="#ffb300" />
+  </svg>
+</div>
+}

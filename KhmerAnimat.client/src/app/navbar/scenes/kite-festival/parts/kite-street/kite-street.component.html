@@ -1,0 +1,13 @@
+<span class="kf-road"></span>
+
+@for (p of poles; track $index) {
+<img class="kf-pole" [src]="'svg/kite-festival/' + p.file + '.svg'" [style.left.%]="p.left" [style.width.px]="p.w"
+  [style.bottom.px]="p.bottom" alt="" />
+}
+
+@for (p of props; track $index) {
+<img class="kf-stall" [src]="'svg/kite-festival/' + p.file + '.svg'" [style.left.%]="p.left" [style.width.px]="p.w"
+  [style.bottom.px]="p.bottom" alt="" />
+}
+
+<app-kite-movers [items]="pedestrians" />
